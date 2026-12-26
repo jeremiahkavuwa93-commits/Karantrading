@@ -1,24 +1,22 @@
-
 {
-  "name": "KaranTrading",
+  "name": "KaranTrading | Market Learning Workspace",
   "short_name": "KaranTrading",
-  "description": "Educational Market Intelligence Platform",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#101522",
-  "theme_color": "#101522",
+  "background_color": "#071326",
+  "theme_color": "#071326",
+  "description": "A structured workspace to study candlestick charts and technical indicators.",
   "icons": [
     {
-      "src": "karantrading-icon-192.png",
+      "src": "https://placeholder.com",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "karantrading-icon.png",
+      "src": "https://placeholder.com",
       "sizes": "512x512",
       "type": "image/png"
     }
   ]
 }
+
