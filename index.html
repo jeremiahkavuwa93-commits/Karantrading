@@ -2,6 +2,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ 
+<link rel="manifest" href="./manifest.json">
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071326">
@@ -132,6 +135,17 @@ $('voiceBtn').addEventListener('click',()=>{if(!('speechSynthesis'in window)){al
 window.addEventListener('resize',draw);
 let saved=localStorage.getItem('kt_theme');if(saved)setTheme(saved);series=generate();update();setTimeout(()=>$('intro').classList.add('hide'),1450);
 </script>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("KaranTrading app is ready"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+
 </body>
 </html>
 
