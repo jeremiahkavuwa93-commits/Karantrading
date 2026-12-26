@@ -3,722 +3,491 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101522">
-<meta name="description" content="KaranTrading educational market intelligence dashboard.">
-<title>KaranTrading | Market Intelligence</title>
+<title>KaranTrading</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.ico">
-
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 :root{
- --bg:#101522;--panel:#1b2435;--panel2:#263249;
- --text:#f3f6ff;--muted:#aab4c8;--accent:#6c8cff;
- --green:#39c98a;--red:#ff6978;--yellow:#ffc857;
- --border:#303d54;
+--bg:#101522;--panel:#1b2435;--panel2:#263249;
+--text:#f4f6fb;--muted:#aab5c8;--accent:#6c8cff;
+--green:#39c98a;--red:#ff6978;--yellow:#ffc857;--border:#344159
 }
+body.light{--bg:#f1f4fa;--panel:#fff;--panel2:#e7ecf5;--text:#172033;--muted:#65718a;--border:#d5ddec}
+body.blue{--bg:#071b35;--panel:#0d2a4d;--panel2:#153b65;--text:#f3f8ff;--muted:#a9c4e7;--accent:#35a9ff;--border:#24517e}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;transition:.25s;
-}
-body.light{
- --bg:#eef2f9;--panel:#fff;--panel2:#e5ebf5;
- --text:#172033;--muted:#59677d;--accent:#315fe8;
- --border:#d1d9e7;
-}
-body.blue{
- --bg:#071a2d;--panel:#102b47;--panel2:#173958;
- --text:#eaf5ff;--muted:#a9c3da;--accent:#28a9ff;
- --border:#245073;
-}
-button,input,select{font:inherit}
-button{
- border:0;border-radius:9px;padding:11px 15px;
- background:var(--accent);color:white;cursor:pointer;
-}
-button:disabled{opacity:.5}
-input,select{
- background:var(--panel2);color:var(--text);
- border:1px solid var(--border);border-radius:8px;
- padding:10px;max-width:100%;
-}
-header{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;flex-wrap:wrap;padding:16px 20px;
- background:var(--panel);border-bottom:1px solid var(--border);
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:48px;height:48px;object-fit:contain}
-.brand h1{font-size:21px;margin:0}
-.muted{color:var(--muted);font-size:12px}
-main{max-width:1250px;margin:auto;padding:18px}
-.panel{
- background:var(--panel);border:1px solid var(--border);
- border-radius:14px;padding:16px;margin-bottom:16px;
-}
-h2{font-size:17px;margin:0 0 14px}
-h3{font-size:14px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.stat{background:var(--panel2);padding:14px;border-radius:10px}
-.stat strong{display:block;font-size:23px;margin-top:7px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.space{justify-content:space-between}
-.market{
- background:var(--panel2);border:1px solid var(--border);
- border-radius:10px;padding:12px;margin-bottom:9px;
-}
-.signal{font-weight:bold;padding:5px 10px;border-radius:7px}
-.buy{color:var(--green)}
-.sell{color:var(--red)}
-.wait{color:var(--yellow)}
-.market-name{font-weight:bold}
-.market-details{font-size:12px;color:var(--muted);margin-top:7px}
-.small{font-size:12px;color:var(--muted)}
-.progress{height:7px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-nav button{background:var(--panel2);color:var(--text)}
-nav button.active{background:var(--accent);color:white}
-canvas{width:100%;height:220px;background:var(--panel2);border-radius:10px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
-footer a{color:var(--accent);margin:8px}
-#intro{
- position:fixed;inset:0;z-index:1000;background:#101522;
- display:flex;align-items:center;justify-content:center;
- text-align:center;padding:25px;
-}
-.intro-content{max-width:400px}
-.intro-logo{width:110px;height:110px;object-fit:contain}
-.loader{height:5px;background:#263249;border-radius:9px;margin-top:25px;overflow:hidden}
-.loader div{height:100%;width:0;background:#6c8cff;animation:load 2s forwards}
-@keyframes load{to{width:100%}}
-#voiceStatus{color:var(--yellow);font-size:12px}
-.hidden{display:none!important}
-@media(max-width:600px){
- main{padding:12px}
- header{padding:12px}
- .brand h1{font-size:18px}
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.brand{font-weight:900;font-size:20px;letter-spacing:1px}.brand span{color:var(--accent)}
+main{max-width:1150px;margin:auto;padding:14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}
+p{line-height:1.5}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:100px}
+button,select,input{font:inherit;border:0;border-radius:9px;padding:11px}
+button{background:var(--accent);color:white;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text)}
+select,input{width:100%;background:var(--panel2);color:var(--text)}
+.chart{width:100%;height:380px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--panel2);padding:13px;border-radius:10px}
+.stat strong{display:block;font-size:19px;margin-top:7px;overflow-wrap:anywhere}
+.indicator{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.indicator:last-child{border:0}
+.status{padding:12px;border-radius:9px;background:var(--panel2);font-size:13px;border-left:4px solid var(--yellow)}
+.status.good{border-color:var(--green)}.status.bad{border-color:var(--red)}
+.history{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+#intro{position:fixed;inset:0;z-index:20;background:#101522;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:leave 3s forwards}
+#intro h1{font-size:35px;letter-spacing:2px}#intro span{color:#6c8cff}
+#intro p{color:#aab5c8}
+@keyframes leave{0%,75%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
-
-<!-- APP INTRO -->
-<div id="intro">
- <div class="intro-content">
-  <img class="intro-logo" src="karantrading-logo.png" alt="KaranTrading">
-  <h1>KaranTrading</h1>
-  <p style="color:#aab4c8">Market Intelligence Platform</p>
-  <p style="color:#6c8cff">Preparing your dashboard...</p>
-  <div class="loader"><div></div></div>
- </div>
-</div>
+<div id="intro"><h1>KARAN<span>TRADING</span></h1><p>Independent market observation</p><p>Preparing your dashboard...</p></div>
 
 <header>
- <div class="brand">
-  <img src="karantrading-logo.png" alt="KaranTrading logo">
-  <div>
-   <h1>KaranTrading</h1>
-   <div class="muted">Market Intelligence Platform</div>
-  </div>
- </div>
- <div class="row">
-  <select id="themeSelect" aria-label="Choose theme">
-   <option value="dark">Dark theme</option>
-   <option value="light">Light theme</option>
-   <option value="blue">Blue theme</option>
+ <div class="brand">KARAN<span>TRADING</span></div>
+ <div class="row" style="flex:0 0 auto">
+  <button class="secondary" onclick="voiceStart()">🎙️</button>
+  <select id="theme" style="width:100px" onchange="setTheme(this.value)">
+   <option value="dark">Dark</option><option value="light">Light</option><option value="blue">Blue</option>
   </select>
-  <button onclick="toggleSound()" id="soundButton">Sound: ON</button>
  </div>
 </header>
 
 <main>
-
-<nav>
- <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
- <button onclick="showTab('markets',this)">Markets</button>
- <button onclick="showTab('history',this)">Signal History</button>
- <button onclick="showTab('tools',this)">Tools</button>
- <button onclick="showTab('assistant',this)">Voice Assistant</button>
-</nav>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="tab">
- <div class="panel">
-  <div class="row space">
-   <div>
-    <h2>Market Overview</h2>
-    <div class="muted">Educational simulated market environment</div>
-   </div>
-   <span class="signal wait" id="scanStatus">SCANNER IDLE</span>
-  </div>
-
-  <div class="grid" style="margin-top:15px">
-   <div class="stat"><span class="muted">Selected markets</span><strong id="selectedCount">0</strong></div>
-   <div class="stat"><span class="muted">BUY signals</span><strong class="buy" id="buyCount">0</strong></div>
-   <div class="stat"><span class="muted">SELL signals</span><strong class="sell" id="sellCount">0</strong></div>
-   <div class="stat"><span class="muted">WAIT signals</span><strong id="waitCount">0</strong></div>
-  </div>
-
-  <div class="row" style="margin-top:16px">
-   <button onclick="startScanner()">Start Scanner</button>
-   <button onclick="stopScanner()" style="background:#59677d">Stop Scanner</button>
-   <button onclick="scanNow()">Scan Now</button>
-  </div>
-  <div class="progress"><div id="scanProgress"></div></div>
-  <p class="small" id="scanMessage">Select markets and start the scanner.</p>
- </div>
-
- <div class="panel">
-  <h2>Individual Market Signals</h2>
-  <p class="small">Each selected market receives its own simulated educational signal.</p>
-  <div id="dashboardMarkets"></div>
- </div>
-
- <div class="panel">
-  <h2>Market Price Chart</h2>
-  <select id="chartMarket" onchange="drawChart()"></select>
-  <canvas id="priceChart" width="900" height="260"></canvas>
-  <p class="small">Illustrative simulated prices, not live market quotations.</p>
- </div>
-
- <div class="panel">
-  <h2>Recent Activity</h2>
-  <div id="recentActivity" class="small">No activity yet.</div>
+<section class="card">
+ <h2>Market selection</h2>
+ <div class="row">
+  <select id="market" onchange="marketChanged()">
+   <option value="EURUSD">EUR/USD</option>
+   <option value="GBPUSD">GBP/USD</option>
+   <option value="USDJPY">USD/JPY</option>
+   <option value="AUDUSD">AUD/USD</option>
+   <option value="USDCAD">USD/CAD</option>
+   <option value="EURGBP">EUR/GBP</option>
+   <option value="NZDUSD">NZD/USD</option>
+   <option value="EURJPY">EUR/JPY</option>
+   <option value="GBPJPY">GBP/JPY</option>
+   <option value="USDCHF">USD/CHF</option>
+  </select>
+  <select id="timeframe" onchange="marketChanged()">
+   <option value="5m">5 minutes</option>
+   <option value="15m">15 minutes</option>
+   <option value="30m">30 minutes</option>
+   <option value="1h" selected>1 hour</option>
+   <option value="4h">4 hours</option>
+   <option value="1d">Daily</option>
+  </select>
+  <button onclick="refreshAll()">Refresh market</button>
  </div>
 </section>
 
-<!-- MARKETS -->
-<section id="markets" class="tab hidden">
- <div class="panel">
-  <h2>Choose Your Markets</h2>
-  <p class="small">Only markets you select will be included in the scanner.</p>
-  <div class="row">
-   <button onclick="selectAll()">Select All</button>
-   <button onclick="clearAll()" style="background:#59677d">Clear Selection</button>
-  </div>
-  <div id="marketChoices" style="margin-top:15px"></div>
+<section class="card">
+ <h2>Independent candlestick chart</h2>
+ <div id="chart" class="chart"></div>
+ <p class="muted">Chart uses the same verified candle dataset as the analysis engine. The chart will remain empty until a data source is configured.</p>
+</section>
+
+<section class="card">
+ <h2>Market-data connection</h2>
+ <div id="connection" class="status">No market-data provider configured.</div>
+ <p class="muted">Last successful update: <span id="updated">Not available</span></p>
+ <div class="row">
+  <button onclick="refreshAll()">Connect / refresh</button>
+  <button class="secondary" onclick="startMonitoring()">Start monitoring</button>
+  <button class="secondary" onclick="stopMonitoring()">Stop monitoring</button>
  </div>
 </section>
 
-<!-- HISTORY -->
-<section id="history" class="tab hidden">
- <div class="panel">
-  <div class="row space">
-   <h2>Signal History</h2>
-   <button onclick="clearHistory()" style="background:#59677d">Clear History</button>
-  </div>
-  <div style="overflow-x:auto">
-   <table>
-    <thead><tr><th>Market</th><th>Signal</th><th>Sample Price</th><th>Time</th></tr></thead>
-    <tbody id="historyRows"></tbody>
-   </table>
-  </div>
+<section class="card">
+ <h2>Market conditions</h2>
+ <div class="stats">
+  <div class="stat"><span class="muted">Overall trend</span><strong id="trend">Waiting</strong></div>
+  <div class="stat"><span class="muted">RSI 14</span><strong id="rsi">--</strong></div>
+  <div class="stat"><span class="muted">MACD</span><strong id="macd">--</strong></div>
+  <div class="stat"><span class="muted">ATR 14</span><strong id="atr">--</strong></div>
  </div>
+ <div class="indicator"><span>EMA 20</span><strong id="ema20">--</strong></div>
+ <div class="indicator"><span>EMA 50</span><strong id="ema50">--</strong></div>
+ <div class="indicator"><span>Momentum</span><strong id="momentum">Waiting</strong></div>
+ <div class="indicator"><span>Volatility</span><strong id="volatility">Waiting</strong></div>
+ <div class="indicator"><span>Recent support</span><strong id="support">--</strong></div>
+ <div class="indicator"><span>Recent resistance</span><strong id="resistance">--</strong></div>
+ <p id="explanation" class="muted">Waiting for verified market data.</p>
 </section>
 
-<!-- TOOLS -->
-<section id="tools" class="tab hidden">
- <div class="panel">
-  <h2>Watchlist</h2>
-  <p class="small">Keep your preferred markets easy to find.</p>
-  <div id="watchlist"></div>
+<section class="card">
+ <h2>Market scanner</h2>
+ <p class="muted">Refresh the selected market or monitor it periodically.</p>
+ <div class="row">
+  <button onclick="refreshAll()">Scan selected market</button>
+  <button class="secondary" onclick="startMonitoring()">Start</button>
+  <button class="secondary" onclick="stopMonitoring()">Stop</button>
  </div>
-
- <div class="panel">
-  <h2>Educational Portfolio Simulator</h2>
-  <p class="small">This is a fictional practice calculator, not a real account.</p>
-  <label>Starting virtual balance</label><br>
-  <input type="number" id="virtualBalance" value="1000">
-  <br><br>
-  <label>Illustrative percentage change</label><br>
-  <input type="number" id="virtualChange" value="2" step="0.1">
-  <br><br>
-  <button onclick="calculatePortfolio()">Calculate Scenario</button>
-  <h3 id="portfolioResult">Result will appear here.</h3>
- </div>
-
- <div class="panel">
-  <h2>Export Your Data</h2>
-  <p class="small">Download your locally stored simulated signal history.</p>
-  <button onclick="exportCSV()">Export CSV</button>
-  <button onclick="backupData()" style="background:#59677d">Backup Data</button>
-  <br><br>
-  <input type="file" id="restoreFile" accept=".json" onchange="restoreData(event)">
- </div>
-
- <div class="panel">
-  <h2>Educational Disclaimer</h2>
-  <p class="small">KaranTrading displays simulated sample prices and educational signals. It does not provide verified live market data, personalized investment recommendations, broker services or real trade execution. Never treat these demonstrations as instructions to buy or sell financial assets.</p>
- </div>
+ <p id="scanStatus" class="muted">Scanner is waiting.</p>
 </section>
 
-<!-- VOICE ASSISTANT -->
-<section id="assistant" class="tab hidden">
- <div class="panel">
-  <h2>KaranTrading Voice Assistant</h2>
-  <p class="small">Tap the microphone and give a simple voice command.</p>
-  <div class="row">
-   <button onclick="startVoice()"><icon-placeholder>🎙</icon-placeholder> Activate Microphone</button>
-   <button onclick="stopVoice()" style="background:#59677d">Stop Listening</button>
-  </div>
-  <p id="voiceStatus">Voice assistant ready.</p>
-  <div class="stat">
-   <div class="muted">Recognised command</div>
-   <strong id="voiceText" style="font-size:16px">Waiting...</strong>
-  </div>
-  <h3 style="margin-top:20px">Try saying:</h3>
-  <ul class="small">
-   <li>Start scanner</li>
-   <li>Stop scanner</li>
-   <li>Scan now</li>
-   <li>Read signals</li>
-   <li>Change theme to blue</li>
-   <li>Open markets</li>
-   <li>Help</li>
-  </ul>
+<section class="card">
+ <h2>Market watchlist</h2>
+ <div class="row">
+  <select id="watchSelect">
+   <option value="EURUSD">EUR/USD</option><option value="GBPUSD">GBP/USD</option>
+   <option value="USDJPY">USD/JPY</option><option value="AUDUSD">AUD/USD</option>
+   <option value="USDCAD">USD/CAD</option><option value="EURGBP">EUR/GBP</option>
+  </select>
+  <button onclick="addWatch()">Add market</button>
  </div>
+ <div id="watchlist" class="muted" style="margin-top:12px"></div>
 </section>
 
+<section class="card">
+ <h2>Analysis history</h2>
+ <div id="history" class="muted">No verified observations yet.</div>
+</section>
+
+<section class="card">
+ <h2>Voice assistant</h2>
+ <div class="row">
+  <button onclick="voiceStart()">Start listening</button>
+  <button class="secondary" onclick="readSummary()">Read market summary</button>
+ </div>
+ <p id="voiceStatus" class="muted">Voice assistant ready.</p>
+</section>
+
+<section class="card">
+ <h2>Settings and information</h2>
+ <div class="row">
+  <button class="secondary" onclick="exportHistory()">Export history</button>
+  <button class="secondary" onclick="clearHistory()">Clear history</button>
+  <button class="secondary" onclick="location.href='privacy.html'">Privacy policy</button>
+  <button class="secondary" onclick="location.href='disclaimer.html'">Disclaimer</button>
+ </div>
+ <p class="muted">KaranTrading displays market information and technical observations. Market data can be delayed or incomplete. Indicator calculations do not predict future prices or guarantee outcomes.</p>
+</section>
 </main>
 
-<footer>
- <a href="privacy.html">Privacy Policy</a> |
- <a href="disclaimer.html">Educational Disclaimer</a>
- <p>© 2026 KaranTrading. Educational use only.</p>
-</footer>
+<footer>KaranTrading · Independent market observation</footer>
 
 <script>
-const marketNames=[
- "EUR/USD","GBP/USD","USD/JPY","AUD/USD",
- "USD/CAD","EUR/GBP","Volatility 10","Volatility 25"
-];
+/*
+  CONFIGURATION:
+  Add a compatible read-only candle endpoint below.
+  Do not place private API keys in public HTML.
+  
+  Expected response:
+  {
+    "candles":[
+      {"time":1798272000,"open":1.17,"high":1.172,
+       "low":1.168,"close":1.171}
+    ]
+  }
+  
+  Endpoint should accept symbol and interval query parameters.
+*/
+const CONFIG={
+ endpoint:"",
+ refreshSeconds:60
+};
 
-let markets=marketNames.map((name,i)=>({
- name,
- price:[1.0842,1.2711,149.25,0.6532,1.3620,0.8521,1000,2000][i],
- selected:true,
- watch:false,
- history:[],
- signal:"WAIT",
- previous:"WAIT"
-}));
-
-let signalHistory=JSON.parse(localStorage.getItem("kt_signal_history")||"[]");
-let activity=[];
-let scanning=false;
-let scannerTimer=null;
-let soundOn=localStorage.getItem("kt_sound")!=="false";
-let scanTimer=0;
-let recognition=null;
+let chart=null,candleSeries=null,candles=[];
+let timer=null,history=[],watchlist=JSON.parse(localStorage.getItem("kt_watch")||'["EURUSD","GBPUSD","USDJPY"]');
 
 const $=id=>document.getElementById(id);
+const market=()=>$("market").value;
+const interval=()=>$("timeframe").value;
 
-function saveHistory(){
- localStorage.setItem("kt_signal_history",JSON.stringify(signalHistory));
+function setTheme(v){
+ document.body.className=v==="dark"?"":v;
+ localStorage.setItem("kt_theme",v);
+ if(chart) chart.applyOptions({layout:{background:{color:getComputedStyle(document.body).getPropertyValue("--panel").trim()||"#1b2435"},textColor:getComputedStyle(document.body).getPropertyValue("--text").trim()||"#fff"}});
+}
+$("theme").value=localStorage.getItem("kt_theme")||"dark";
+setTheme($("theme").value);
+
+function initChart(){
+ const el=$("chart");
+ if(!window.LightweightCharts){
+  el.innerHTML="<p>Chart library could not load. Check your internet connection.</p>";
+  return;
+ }
+ chart=LightweightCharts.createChart(el,{
+  width:el.clientWidth,height:360,
+  layout:{background:{type:"solid",color:"#1b2435"},textColor:"#f4f6fb"},
+  grid:{vertLines:{color:"#344159"},horzLines:{color:"#344159"}},
+  rightPriceScale:{borderColor:"#344159"},
+  timeScale:{borderColor:"#344159",timeVisible:true,secondsVisible:false}
+ });
+ candleSeries=chart.addSeries(LightweightCharts.CandlestickSeries,{
+  upColor:"#39c98a",downColor:"#ff6978",
+  borderUpColor:"#39c98a",borderDownColor:"#ff6978",
+  wickUpColor:"#39c98a",wickDownColor:"#ff6978"
+ });
+ window.addEventListener("resize",()=>{
+  if(chart)chart.applyOptions({width:el.clientWidth});
+ });
 }
 
-function setTheme(theme){
- document.body.className=theme==="light"?"light":theme==="blue"?"blue":"";
- $("themeSelect").value=theme;
- localStorage.setItem("kt_theme",theme);
+function marketChanged(){
+ candles=[];
+ clearPanels();
+ if(candleSeries)candleSeries.setData([]);
+ refreshAll();
 }
 
-$("themeSelect").addEventListener("change",e=>setTheme(e.target.value));
-setTheme(localStorage.getItem("kt_theme")||"dark");
-
-function showTab(id,button){
- document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
- $(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- if(button)button.classList.add("active");
- if(id==="history")renderHistory();
- if(id==="tools")renderWatchlist();
- if(id==="dashboard")renderDashboard();
+function clearPanels(){
+ ["trend","rsi","macd","atr","ema20","ema50","momentum","volatility","support","resistance"].forEach(id=>$(id).textContent="--");
+ $("explanation").textContent="Waiting for verified market data.";
+ $("scanStatus").textContent="Waiting for data connection.";
 }
 
-function selectAll(){
- markets.forEach(m=>m.selected=true);
- renderChoices();
- updateCounts();
-}
-function clearAll(){
- markets.forEach(m=>m.selected=false);
- renderChoices();
- updateCounts();
+function feedUrl(){
+ const u=new URL(CONFIG.endpoint,location.href);
+ u.searchParams.set("symbol",market());
+ u.searchParams.set("interval",interval());
+ return u.toString();
 }
 
-function renderChoices(){
- $("marketChoices").innerHTML=markets.map((m,i)=>`
-  <div class="market row space">
-   <label><input type="checkbox" ${m.selected?"checked":""}
-    onchange="markets[${i}].selected=this.checked;updateCounts();renderDashboard()">
-    <span class="market-name">${m.name}</span>
-   </label>
-   <span class="small">${m.selected?"Selected":"Not selected"}</span>
-  </div>`).join("");
+function normalise(data){
+ const arr=Array.isArray(data)?data:data.candles;
+ if(!Array.isArray(arr))throw Error("Unexpected candle response.");
+ return arr.map(c=>({
+  time:Number(c.time),open:Number(c.open),
+  high:Number(c.high),low:Number(c.low),close:Number(c.close)
+ })).filter(c=>
+  Number.isFinite(c.time)&&Number.isFinite(c.open)&&
+  Number.isFinite(c.high)&&Number.isFinite(c.low)&&
+  Number.isFinite(c.close)&&c.high>=c.low
+ ).sort((a,b)=>a.time-b.time);
 }
 
-function updateCounts(){
- const chosen=markets.filter(m=>m.selected);
- $("selectedCount").textContent=chosen.length;
- $("buyCount").textContent=chosen.filter(m=>m.signal==="BUY").length;
- $("sellCount").textContent=chosen.filter(m=>m.signal==="SELL").length;
- $("waitCount").textContent=chosen.filter(m=>m.signal==="WAIT").length;
-}
-
-function renderDashboard(){
- const chosen=markets.filter(m=>m.selected);
- $("dashboardMarkets").innerHTML=chosen.length?chosen.map(m=>`
-  <div class="market">
-   <div class="row space">
-    <span class="market-name">${m.name}</span>
-    <span class="signal ${m.signal.toLowerCase()}">${m.signal}</span>
-   </div>
-   <div class="market-details">
-    Sample price: ${m.price.toFixed(m.price<10?4:2)}
-    · Educational simulation
-   </div>
-   <div class="row space" style="margin-top:10px">
-    <span class="small">Trend: ${getTrend(m)}</span>
-    <button onclick="toggleWatchByName('${m.name}')" style="padding:7px 10px">☆ Watchlist</button>
-   </div>
-  </div>`).join(""):"<p class='small'>Select markets to display them here.</p>";
- updateCounts();
-}
-
-function getTrend(m){
- if(m.history.length<3)return "Gathering sample data";
- const first=m.history[m.history.length-3];
- const last=m.history[m.history.length-1];
- return last>first?"Upward":"Downward";
-}
-
-function playBeep(){
- if(!soundOn)return;
+async function refreshAll(){
+ if(!CONFIG.endpoint){
+  $("connection").className="status";
+  $("connection").textContent="No independent market-data endpoint configured. The app will not fabricate live candles.";
+  $("scanStatus").textContent="Waiting for a verified data source.";
+  return;
+ }
+ $("connection").textContent="Connecting to market-data provider...";
  try{
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContext)return;
-  const ctx=new AudioContext();
-  const oscillator=ctx.createOscillator();
-  const gain=ctx.createGain();
-  oscillator.connect(gain);
-  gain.connect(ctx.destination);
-  oscillator.frequency.value=650;
-  gain.gain.value=.04;
-  oscillator.start();
-  oscillator.stop(ctx.currentTime+.12);
-  oscillator.onended=()=>ctx.close();
- }catch(e){}
-}
-
-function toggleSound(){
- soundOn=!soundOn;
- localStorage.setItem("kt_sound",soundOn);
- $("soundButton").textContent="Sound: "+(soundOn?"ON":"OFF");
- if(soundOn)playBeep();
-}
-$("soundButton").textContent="Sound: "+(soundOn?"ON":"OFF");
-
-function calculateSignal(m){
- const movement=(Math.random()-.48)*(m.price<10?.001:m.price*.0005);
- m.price=Math.max(.0001,m.price+movement);
- m.history.push(m.price);
- if(m.history.length>30)m.history.shift();
-
- if(m.history.length<5){
-  m.signal="WAIT";
- }else{
-  const recent=m.history.slice(-3).reduce((a,b)=>a+b,0)/3;
-  const older=m.history.slice(-5,-2).reduce((a,b)=>a+b,0)/3;
-  const difference=(recent-older)/older;
-  if(difference>.00008)m.signal="BUY";
-  else if(difference<-.00008)m.signal="SELL";
-  else m.signal="WAIT";
+  const res=await fetch(feedUrl(),{cache:"no-store"});
+  if(!res.ok)throw Error("Provider returned HTTP "+res.status);
+  const data=await res.json();
+  candles=normalise(data);
+  if(candles.length<60)throw Error("At least 60 candles are required.");
+  if(candleSeries)candleSeries.setData(candles);
+  const result=analyse(candles);
+  render(result);
+  $("connection").className="status good";
+  $("connection").textContent="Market-data feed connected. Candle data received.";
+  $("updated").textContent=new Date().toLocaleString();
+  $("scanStatus").textContent="Updated "+market()+" using "+candles.length+" candles.";
+  addHistory(result);
+ }catch(e){
+  candles=[];
+  clearPanels();
+  $("connection").className="status bad";
+  $("connection").textContent="Data connection error: "+e.message;
+  $("scanStatus").textContent="No verified analysis available.";
  }
-
- if(m.signal!==m.previous && m.signal!=="WAIT"){
-  addHistory(m);
-  playBeep();
- }
- m.previous=m.signal;
 }
 
-function addHistory(m){
- const item={
-  name:m.name,
-  signal:m.signal,
-  price:m.price,
-  time:new Date().toLocaleString()
+function ema(a,n){
+ if(a.length<n)return null;
+ let v=a.slice(0,n).reduce((x,y)=>x+y,0)/n;
+ const k=2/(n+1);
+ for(let i=n;i<a.length;i++)v=(a[i]-v)*k+v;
+ return v;
+}
+
+function rsi(a,n=14){
+ if(a.length<=n)return null;
+ let gain=0,loss=0;
+ for(let i=1;i<=n;i++){
+  let d=a[i]-a[i-1];
+  if(d>0)gain+=d;else loss-=d;
+ }
+ let ag=gain/n,al=loss/n;
+ for(let i=n+1;i<a.length;i++){
+  let d=a[i]-a[i-1];
+  ag=(ag*(n-1)+Math.max(d,0))/n;
+  al=(al*(n-1)+Math.max(-d,0))/n;
+ }
+ return al===0?100:100-100/(1+ag/al);
+}
+
+function macd(a){
+ const line=[];
+ for(let i=0;i<a.length;i++){
+  const f=ema(a.slice(0,i+1),12),s=ema(a.slice(0,i+1),26);
+  if(f!==null&&s!==null)line.push(f-s);
+ }
+ if(line.length<9)return null;
+ return {line:line[line.length-1],signal:ema(line,9)};
+}
+
+function atr(a,n=14){
+ if(a.length<=n)return null;
+ const tr=[];
+ for(let i=1;i<a.length;i++){
+  const c=a[i],p=a[i-1];
+  tr.push(Math.max(c.high-c.low,Math.abs(c.high-p.close),Math.abs(c.low-p.close)));
+ }
+ let v=tr.slice(0,n).reduce((x,y)=>x+y,0)/n;
+ for(let i=n;i<tr.length;i++)v=(v*(n-1)+tr[i])/n;
+ return v;
+}
+
+function analyse(cs){
+ const closes=cs.map(c=>c.close);
+ const e20=ema(closes,20),e50=ema(closes,50);
+ const r=rsi(closes),m=macd(closes),a=atr(cs);
+ if(e20===null||e50===null||r===null||!m||a===null)
+  throw Error("Insufficient candle history.");
+ const last=closes[closes.length-1];
+ let trend="Mixed";
+ if(e20>e50&&last>e20)trend="Bullish conditions";
+ if(e20<e50&&last<e20)trend="Bearish conditions";
+ let momentum="Neutral";
+ if(r>55&&m.line>m.signal)momentum="Positive";
+ if(r<45&&m.line<m.signal)momentum="Negative";
+ const recent=cs.slice(-20);
+ return {
+  e20,e50,r,m,a,trend,momentum,last,
+  support:Math.min(...recent.map(c=>c.low)),
+  resistance:Math.max(...recent.map(c=>c.high))
  };
- signalHistory.unshift(item);
- signalHistory=signalHistory.slice(0,150);
- saveHistory();
- activity.unshift(m.name+" generated a simulated "+m.signal+" signal.");
- activity=activity.slice(0,8);
- $("recentActivity").innerHTML=activity.map(x=>"• "+x).join("<br>");
 }
 
-function scanNow(){
- const chosen=markets.filter(m=>m.selected);
- if(!chosen.length){
-  $("scanMessage").textContent="Please select at least one market.";
-  return;
- }
- chosen.forEach(calculateSignal);
- renderDashboard();
- drawChart();
- $("scanMessage").textContent="Scan complete: "+chosen.length+" markets checked.";
- $("scanStatus").textContent="SCAN COMPLETE";
+function render(x){
+ $("trend").textContent=x.trend;
+ $("rsi").textContent=x.r.toFixed(2);
+ $("macd").textContent=x.m.line.toFixed(6);
+ $("atr").textContent=x.a.toFixed(6);
+ $("ema20").textContent=x.e20.toFixed(6);
+ $("ema50").textContent=x.e50.toFixed(6);
+ $("momentum").textContent=x.momentum;
+ $("volatility").textContent=(x.a/x.last*100).toFixed(3)+"% ATR";
+ $("support").textContent=x.support.toFixed(6);
+ $("resistance").textContent=x.resistance.toFixed(6);
+ $("explanation").textContent=
+  "The selected market currently shows "+x.trend.toLowerCase()+
+  ", with "+x.momentum.toLowerCase()+" momentum. RSI is "+
+  x.r.toFixed(2)+". The recent 20-candle range is "+
+  x.support.toFixed(6)+" to "+x.resistance.toFixed(6)+
+  ". These observations describe the supplied historical candles and do not predict future movement.";
 }
 
-function startScanner(){
- if(scanning)return;
- if(!markets.some(m=>m.selected)){
-  $("scanMessage").textContent="Select at least one market first.";
-  return;
- }
- scanning=true;
- $("scanStatus").textContent="SCANNING";
- $("scanMessage").textContent="Scanner is checking your selected markets...";
- scanTimer=0;
- scannerTimer=setInterval(()=>{
-  const chosen=markets.filter(m=>m.selected);
-  if(!chosen.length){stopScanner();return;}
-  chosen.forEach(calculateSignal);
-  scanTimer++;
-  $("scanProgress").style.width=((scanTimer%10)*10)+"%";
-  $("scanMessage").textContent="Scanning "+chosen.length+" selected markets...";
-  renderDashboard();
-  drawChart();
- },2500);
-}
-
-function stopScanner(){
- scanning=false;
- clearInterval(scannerTimer);
- $("scanStatus").textContent="SCANNER IDLE";
- $("scanProgress").style.width="0%";
- $("scanMessage").textContent="Scanner stopped.";
+function addHistory(x){
+ history.unshift({
+  market:market(),time:new Date().toLocaleString(),
+  trend:x.trend,rsi:x.r.toFixed(1),momentum:x.momentum
+ });
+ history=history.slice(0,50);
+ localStorage.setItem("kt_history",JSON.stringify(history));
+ renderHistory();
 }
 
 function renderHistory(){
- $("historyRows").innerHTML=signalHistory.length?
- signalHistory.map(x=>`
- <tr>
-  <td>${x.name}</td>
-  <td class="${x.signal.toLowerCase()}">${x.signal}</td>
-  <td>${Number(x.price).toFixed(4)}</td>
-  <td>${x.time}</td>
- </tr>`).join(""):"<tr><td colspan='4'>No signals recorded yet.</td></tr>";
+ $("history").innerHTML=history.length?history.map(h=>
+  `<div class="history"><b>${esc(h.market)}</b> · ${esc(h.time)}<br>${esc(h.trend)} · RSI ${esc(h.rsi)} · ${esc(h.momentum)}</div>`
+ ).join(""):"No verified observations yet.";
+}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function startMonitoring(){
+ stopMonitoring();
+ refreshAll();
+ timer=setInterval(refreshAll,CONFIG.refreshSeconds*1000);
+ $("scanStatus").textContent="Automatic monitoring enabled.";
+}
+
+function stopMonitoring(){
+ if(timer)clearInterval(timer);
+ timer=null;
+ $("scanStatus").textContent="Automatic monitoring stopped.";
+}
+
+function addWatch(){
+ const v=$("watchSelect").value;
+ if(!watchlist.includes(v))watchlist.push(v);
+ localStorage.setItem("kt_watch",JSON.stringify(watchlist));
+ renderWatch();
+}
+
+function renderWatch(){
+ $("watchlist").innerHTML=watchlist.map(v=>
+  `<button class="secondary" style="margin:3px" onclick="selectWatch('${esc(v)}')">${esc(v)}</button>`
+ ).join("");
+}
+
+function selectWatch(v){
+ $("market").value=v;
+ marketChanged();
+}
+
+function exportHistory(){
+ const blob=new Blob([JSON.stringify(history,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="karantrading-history.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
 }
 
 function clearHistory(){
- if(!confirm("Clear all saved signal history?"))return;
- signalHistory=[];
- saveHistory();
+ if(!confirm("Clear saved analysis history?"))return;
+ history=[];
+ localStorage.removeItem("kt_history");
  renderHistory();
 }
 
-function toggleWatchByName(name){
- const m=markets.find(x=>x.name===name);
- if(!m)return;
- m.watch=!m.watch;
- renderDashboard();
- renderWatchlist();
-}
-
-function renderWatchlist(){
- const watched=markets.filter(m=>m.watch);
- $("watchlist").innerHTML=watched.length?
- watched.map(m=>`
- <div class="market row space">
-  <strong>${m.name}</strong>
-  <span class="signal ${m.signal.toLowerCase()}">${m.signal}</span>
-  <button style="background:#59677d" onclick="toggleWatchByName('${m.name}')">Remove</button>
- </div>`).join(""):"<p class='small'>Your watchlist is empty.</p>";
-}
-
-function drawChart(){
- const canvas=$("priceChart");
- const ctx=canvas.getContext("2d");
- const name=$("chartMarket").value;
- const m=markets.find(x=>x.name===name)||markets[0];
- const data=m.history.length?m.history:[m.price];
- const w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);
- ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue("--accent").trim();
- ctx.lineWidth=3;
- ctx.beginPath();
- const min=Math.min(...data),max=Math.max(...data);
- data.forEach((v,i)=>{
-  const x=data.length===1?w/2:20+i*(w-40)/(data.length-1);
-  const y=h-20-((v-min)/(max-min||1))*(h-40);
-  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
- });
- ctx.stroke();
-}
-
-function populateChart(){
- $("chartMarket").innerHTML=markets.map(m=>`<option>${m.name}</option>`).join("");
-}
-
-function calculatePortfolio(){
- const balance=Number($("virtualBalance").value);
- const change=Number($("virtualChange").value);
- if(!Number.isFinite(balance)||!Number.isFinite(change)||balance<0){
-  $("portfolioResult").textContent="Enter valid numbers.";
-  return;
- }
- const result=balance*(1+change/100);
- $("portfolioResult").textContent="Illustrative result: "+result.toFixed(2);
-}
-
-function exportCSV(){
- if(!signalHistory.length){alert("There is no signal history to export.");return;}
- const rows=[["Market","Signal","Sample Price","Time"],
- ...signalHistory.map(x=>[x.name,x.signal,x.price,x.time])];
- const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
- const blob=new Blob([csv],{type:"text/csv"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="karantrading-signal-history.csv";a.click();
- URL.revokeObjectURL(url);
-}
-
-function backupData(){
- const data={
-  history:signalHistory,
-  watchlist:markets.filter(m=>m.watch).map(m=>m.name),
-  theme:localStorage.getItem("kt_theme")
- };
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="karantrading-backup.json";a.click();
- URL.revokeObjectURL(url);
-}
-
-function restoreData(event){
- const file=event.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(Array.isArray(data.history)){
-    signalHistory=data.history;
-    saveHistory();
-   }
-   if(Array.isArray(data.watchlist)){
-    markets.forEach(m=>m.watch=data.watchlist.includes(m.name));
-   }
-   if(data.theme)setTheme(data.theme);
-   renderHistory();renderWatchlist();
-   alert("Backup restored.");
-  }catch(e){alert("That backup file could not be read.");}
- };
- reader.readAsText(file);
-}
-
-function speak(message){
- if(!("speechSynthesis" in window)){
-  $("voiceStatus").textContent="Speech output is not supported by this browser.";
-  return;
- }
+function speak(t){
+ if(!("speechSynthesis"in window))return;
  speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(message);
- utterance.lang="en-US";
- speechSynthesis.speak(utterance);
+ speechSynthesis.speak(new SpeechSynthesisUtterance(t));
 }
 
-function handleVoice(command){
- const text=command.toLowerCase();
- $("voiceText").textContent=command;
-
- if(text.includes("start scanner")){startScanner();speak("Scanner started.");}
- else if(text.includes("stop scanner")){stopScanner();speak("Scanner stopped.");}
- else if(text.includes("scan now")){scanNow();speak("Scan completed.");}
- else if(text.includes("read signals")||text.includes("signals")){
-  const chosen=markets.filter(m=>m.selected);
-  speak(chosen.map(m=>m.name+": "+m.signal).join(". ")||"No markets selected.");
- }
- else if(text.includes("blue")){setTheme("blue");speak("Blue theme selected.");}
- else if(text.includes("light")){setTheme("light");speak("Light theme selected.");}
- else if(text.includes("dark")){setTheme("dark");speak("Dark theme selected.");}
- else if(text.includes("open markets")){
-  showTab("markets",document.querySelectorAll("nav button")[1]);
-  speak("Markets opened.");
- }
- else if(text.includes("help")){
-  speak("You can ask me to start the scanner, stop the scanner, scan now, read signals, change theme, or open markets.");
- }
- else{
-  speak("I did not understand that command. Say help to hear available commands.");
- }
+function readSummary(){
+ speak("Welcome to KaranTrading. Selected market: "+market()+". "+$("explanation").textContent);
 }
 
-function startVoice(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  $("voiceStatus").textContent="Voice recognition is not supported here. Try Chrome.";
-  return;
- }
- if(recognition)recognition.abort();
- recognition=new SpeechRecognition();
- recognition.lang="en-US";
- recognition.continuous=false;
- recognition.interimResults=false;
- recognition.onstart=()=>{$("voiceStatus").textContent="Listening...";};
- recognition.onresult=e=>{
-  const command=e.results[0][0].transcript;
-  $("voiceStatus").textContent="Command received.";
-  handleVoice(command);
+function voiceStart(){
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){$("voiceStatus").textContent="Speech recognition is unavailable in this browser.";return;}
+ const r=new R();r.lang="en-US";
+ r.onstart=()=>$("voiceStatus").textContent="Listening...";
+ r.onresult=e=>{
+  const t=e.results[0][0].transcript.toLowerCase();
+  $("voiceStatus").textContent="You said: "+t;
+  if(t.includes("refresh")||t.includes("scan")||t.includes("analyse")||t.includes("analyze")){
+   refreshAll();speak("Refreshing market information.");
+  }else if(t.includes("summary")||t.includes("read"))readSummary();
+  else if(t.includes("stop"))stopMonitoring();
+  else speak("You can ask me to refresh the market or read the market summary.");
  };
- recognition.onerror=e=>{
-  $("voiceStatus").textContent="Voice error: "+e.error+". Check microphone permission.";
- };
- recognition.onend=()=>{
-  if($("voiceStatus").textContent==="Listening...")
-   $("voiceStatus").textContent="Voice assistant ready.";
- };
- recognition.start();
+ r.onerror=e=>$("voiceStatus").textContent="Voice error: "+e.error;
+ r.start();
 }
 
-function stopVoice(){
- if(recognition)recognition.stop();
- $("voiceStatus").textContent="Voice assistant stopped.";
-}
+history=JSON.parse(localStorage.getItem("kt_history")||"[]");
+renderHistory();renderWatch();
+initChart();
 
-function init(){
- $("themeSelect").value=localStorage.getItem("kt_theme")||"dark";
- renderChoices();
- populateChart();
- renderDashboard();
- renderHistory();
- renderWatchlist();
- updateCounts();
- drawChart();
-
- setTimeout(()=>{
-  $("intro").style.opacity="0";
-  $("intro").style.transition="opacity .5s";
-  setTimeout(()=>$("intro").remove(),550);
- },2100);
-}
-
-init();
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
- });
+if("serviceWorker"in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
 </body>
 </html>
+
 
