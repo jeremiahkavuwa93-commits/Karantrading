@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101522">
  <meta property="og:title" content="KaranTrading | Market Intelligence Platform">
 <meta property="og:description" content="Explore KaranTrading's educational market analysis dashboard.">
 <meta property="og:image" content="https://jeremiahkavuwa93-commits.github.io/Karantrading/karantrading-social-preview.png">
@@ -526,5 +528,12 @@ init();
   <a href="disclaimer.html" style="color:#6c8cff;margin:10px;">Educational Disclaimer</a>
   <p>© 2026 KaranTrading. Educational use only.</p>
  </footer>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+ </script>
 </body>
 </html>
