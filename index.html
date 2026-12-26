@@ -1,641 +1,474 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="./manifest.json">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071326">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="icon" type="image/png" href="https://placehold.co">
-  <link rel="apple-touch-icon" href="https://placehold.co">
-  <title>KaranTrading | Market Learning Workspace</title>
-  <style>
-    :root{--bg:#071326;--panel:#102746;--line:rgba(135,174,220,.16);--text:#edf5ff;--muted:#91a8c5;--blue:#48a8ff;--cyan:#49e0d0;--gold:#f5d27a;--green:#38d99b;--red:#ff7188;--shadow:0 18px 48px rgba(0,0,0,.24)}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 12% 0%,#153d68 0,transparent 34%),radial-gradient(ellipse at 95% 12%,#18345a 0,transparent 28%),linear-gradient(145deg,var(--bg),#081a30 55%,#07101f);color:var(--text);font:14px/1.5 system-ui,Arial;min-height:100vh}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(120,170,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,220,.06) 1px,transparent 1px);background-size:36px 36px}
-    button,select{font:inherit}
-    button{cursor:pointer;color:inherit}
-    .app{position:relative;max-width:1500px;margin:auto;padding:18px}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border:1px solid var(--line);background:#071426dd;border-radius:18px;position:sticky;top:8px;z-index:10;backdrop-filter:blur(8px)}
-    .brand{display:flex;align-items:center;gap:11px}
-    .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#06152a;background:linear-gradient(135deg,#f5d27a,#55b8ff)}
-    .brand strong{display:block;letter-spacing:.08em}
-    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}
-    .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .pill,.btn,.select{border:1px solid var(--line);background:#102642;color:var(--text);border-radius:11px;padding:8px 11px;font-size:12px}
-    .pill{font-size:11px;color:var(--cyan);font-weight:600}
-    .pill.live{color:var(--green);border-color:rgba(56,217,155,.4);background:rgba(22,91,72,.35)}
-    .btn.primary{background:linear-gradient(135deg,#2878c9,#39b6d2);border:0;font-weight:600}
-    .btn.buy{background:#165b48;border-color:#38d99b;color:#fff;font-weight:600}
-    .btn.sell{background:#662234;border-color:#ff7188;color:#fff;font-weight:600}
-    .btn:disabled{opacity:.45;cursor:not-allowed}
-    .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:18px}
-    .sidebar{align-self:start;position:sticky;top:88px;padding:14px;border:1px solid var(--line);background:#10213b;border-radius:18px}
-    .navlabel{font-size:10px;color:#6785a8;letter-spacing:.18em;margin:8px 10px}
-    .nav{display:grid;gap:5px}
-    .nav button{display:flex;gap:10px;text-align:left;padding:11px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#a9bdd6}
-    .nav button.active,.nav button:hover{background:#1a4773aa;border-color:#3679b7;color:white}
-    .ico{width:20px;color:#69baff}
-    .side-note{margin-top:18px;padding:12px;border-radius:13px;background:#0b2038;border:1px solid var(--line);color:var(--muted);font-size:11px}
-    .main{min-width:0}
-    .pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 2px 16px}
-    .eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-    .pagehead h1{font-size:clamp(22px,4vw,32px);margin:3px 0 0}
-    .sub,.muted{color:var(--muted)}
-    .sub{margin:4px 0 0}
-    .grid{display:grid;gap:14px}
-    .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
-    .card{background:linear-gradient(155deg,rgba(18,43,73,.95),rgba(10,27,49,.94));border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}
-    .stat .label{font-size:11px;color:var(--muted)}
-    .stat .value{font-size:24px;font-weight:800;margin-top:7px}
-    .stat .hint{font-size:10px;color:#7f9cbb}
-    .two{grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr)}
-    .cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-    .cardhead h2{font-size:14px;margin:0}
-    .tiny{font-size:10px}
-    .chart-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-    .tf-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-    .chart-tools button{padding:6px 9px;border:1px solid var(--line);background:#0b1f37;border-radius:8px;color:var(--muted);font-size:11px}
-    .chart-tools button.active{background:#174b78;color:white;border-color:#48a8ff}
-    .legend{display:flex;gap:10px;font-size:10px;color:var(--muted)}
-    .legend span{display:inline-flex;align-items:center;gap:4px}
-    .dot{width:8px;height:8px;border-radius:50%}
-    .chartbox{height:310px;position:relative;border-radius:12px;overflow:hidden;background:#091a2e;border:1px solid #24415e;cursor:crosshair}
-    .chartbox canvas{width:100%;height:100%;display:block}
-    .ohlc-bar{position:absolute;top:8px;left:10px;font-size:10px;color:#b8cde6;background:rgba(7,19,38,.78);padding:4px 8px;border-radius:6px;pointer-events:none;font-variant-numeric:tabular-nums}
-    .chart-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap;color:var(--muted);font-size:10px}
-    .sim-bar{margin-top:12px;padding:12px;border-radius:12px;background:#0b2038;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .sim-stats{display:flex;gap:16px;flex-wrap:wrap;font-size:11px}
-    .sim-stats div span{display:block;color:var(--muted);font-size:10px}
-    .sim-stats div b{font-size:13px;font-variant-numeric:tabular-nums}
-    .sim-actions{display:flex;gap:6px;flex-wrap:wrap}
-    .sim-actions .btn{padding:7px 11px;font-size:11px}
-    .watchlist,.market-list{display:grid;gap:8px}
-    .watchrow,.market-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#0c2038;cursor:pointer}
-    .watchrow.active{border-color:#48a8ff;background:#123456}
-    .watchrow b,.market-item b{font-size:12px}
-    .watchrow small,.market-item small{display:block;color:var(--muted);font-size:10px}
-    .price{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-    .chg{display:block;font-size:10px;font-weight:600}
-    .up{color:var(--green)}.down{color:var(--red)}
-    .obsgrid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
-    .metric,.observation{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b2038}
-    .metric span{display:block;color:var(--muted);font-size:10px}
-    .metric b{display:block;font-size:18px;margin-top:4px;font-variant-numeric:tabular-nums}
-    .sectiongrid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
-    .observation h3{font-size:12px;margin:0 0 6px}
-    .observation p{margin:0;color:var(--muted);font-size:11px}
-    .tag{display:inline-block;padding:4px 7px;border-radius:7px;font-size:10px;background:#173a5a;color:#9dd2ff}
-    .table{width:100%;border-collapse:collapse;font-size:11px}
-    .table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}
-    .table th{color:var(--muted)}
-    .page{display:none}
-    .page.active{display:block}
-    .learn-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .learn-card h3{margin:0 0 7px;font-size:13px}
-    .learn-card p{margin:0;color:var(--muted);font-size:11px}
-    .notice{padding:12px 14px;border:1px solid #806c3b66;background:#3c321a66;color:#d9c99b;border-radius:12px;font-size:11px;margin-top:14px}
-    .footer{text-align:center;color:#6f89a8;font-size:10px;margin:20px 0 4px}
-    .intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 42%,#1d5483,#071326 58%);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
-    .intro.hide{opacity:0;visibility:hidden}
-    .introinner{text-align:center}
-    .intro-logo{width:82px;height:82px;margin:0 auto 18px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(135deg,#f6d27b,#45a9ff);color:#071326;font-size:38px;font-weight:950}
-    .intro h1{letter-spacing:.16em;font-size:22px;margin:0}
-    .intro p{color:#9db7d3;letter-spacing:.22em;font-size:10px}
-    .bar{height:3px;width:150px;background:#24425e;margin:22px auto;border-radius:9px;overflow:hidden}
-    .bar i{display:block;height:100%;width:0;background:#55c8ff;animation:load 1.1s ease forwards}
-    @keyframes load{to{width:100%}}
-    .light{--text:#12253b;--muted:#60758d;--line:rgba(38,75,112,.15);background:linear-gradient(145deg,#eaf2fa,#f5f8fc)}
-    .light .topbar{background:#ffffffdd}
-    .light .card{background:linear-gradient(155deg,#fff,#f2f7fc)}
-    .light .watchrow,.light .metric,.light .observation,.light .market-item,.light .side-note,.light .sim-bar{background:#edf4fa}
-    .light .nav button{color:#4b6077}
-    .light .nav button.active{color:#123456}
-    @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;padding:8px;overflow:auto}.nav{display:flex;min-width:max-content}.navlabel,.side-note{display:none}.nav button{padding:9px 12px}.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.obsgrid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.app{padding:10px}.topbar{top:4px;padding:10px}.brand small{display:none}.pagehead{align-items:flex-start;flex-direction:column}.card{padding:13px}.chartbox{height:260px}.sectiongrid,.learn-grid{grid-template-columns:1fr}.stats{gap:9px}.stat .value{font-size:21px}.obsgrid{gap:8px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="KaranTrading market learning and virtual portfolio workspace">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.png">
+<title>KaranTrading Pro</title>
+<style>
+:root{
+--bg:#071326;--panel:#101f35;--panel2:#172943;
+--text:#edf4ff;--muted:#8da4c2;--accent:#438cff;
+--green:#32d69a;--red:#ff6978;--border:#263b59;
+}
+.light{
+--bg:#edf3fa;--panel:#fff;--panel2:#e5edf8;
+--text:#17263d;--muted:#64748b;--accent:#1769df;
+--border:#d2deed;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--border);border-radius:9px;padding:10px;background:var(--panel2);color:var(--text)}
+button:active{transform:scale(.98)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);padding:18px 12px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:30px;padding:5px}
+.logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1265db,#55a7ff);display:grid;place-items:center;font-size:21px;font-weight:bold;color:white}
+.logo strong{letter-spacing:1px;font-size:15px}
+.logo small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.nav-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin:20px 10px 8px}
+.nav button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;border-color:transparent;color:var(--muted)}
+.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text);border-color:var(--border)}
+.main{flex:1;min-width:0}
+.topbar{height:67px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.topbar h2{font-size:16px;margin:0}
+.actions{display:flex;gap:8px}
+.content{padding:20px;max-width:1500px;margin:auto}
+.welcome{padding:22px;border-radius:15px;background:linear-gradient(115deg,#102d54,#174c85);color:white;margin-bottom:18px}
+.welcome h1{margin:0 0 8px;font-size:23px}
+.welcome p{margin:0;color:#c9dcf7;font-size:13px}
+.status{font-size:11px;margin-top:15px;color:#d5e5fa}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px;min-width:0}
+.card small{font-size:11px;color:var(--muted)}
+.card h3{font-size:21px;margin:12px 0 5px;overflow-wrap:anywhere}
+.card p{font-size:11px;color:var(--muted);margin:0}
+.green{color:var(--green)!important}
+.red{color:var(--red)!important}
+.section{margin-top:22px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.section-head h3{font-size:16px;margin:0}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.market{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px;text-align:left}
+.market.active{border-color:var(--accent)}
+.market strong{display:block;font-size:13px}
+.market small{color:var(--muted);font-size:11px}
+.chartbox{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.chart-head{padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chart-head h3{font-size:15px;margin:0}
+.timeframes{display:flex;gap:5px;flex-wrap:wrap}
+.timeframes button{padding:7px 9px;font-size:11px}
+.timeframes button.active{background:var(--accent);color:white}
+#chart{height:440px;width:100%}
+.note{padding:10px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);margin:7px 0 12px}
+label{font-size:11px;color:var(--muted)}
+.primary{background:var(--accent);color:white;border:0}
+.virtual-action{display:flex;gap:8px;flex-wrap:wrap}
+.virtual-action button{flex:1}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:12px 8px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-weight:normal}
+.empty{text-align:center;color:var(--muted);padding:22px;font-size:12px}
+.page{display:none}
+.page.active{display:block}
+.voice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+#intro{position:fixed;inset:0;background:#071326;color:white;z-index:20;display:grid;place-items:center;text-align:center;transition:.5s}
+.intro-logo{height:85px;width:85px;border-radius:23px;background:linear-gradient(135deg,#1265db,#55aaff);display:grid;place-items:center;font-size:43px;font-weight:bold;margin:auto}
+.loader{height:4px;width:160px;background:#203653;margin:20px auto;overflow:hidden;border-radius:5px}
+.loader span{display:block;width:0;height:100%;background:#438cff;animation:load 1.5s forwards}
+@keyframes load{to{width:100%}}
+.hidden{display:none!important}
+@media(max-width:850px){
+.sidebar{width:190px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.two{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.layout{display:block}
+.sidebar{width:100%;padding:10px;border-right:0;border-bottom:1px solid var(--border)}
+.logo{margin:0 0 8px}
+.nav-label{display:none}
+.nav{display:flex;overflow:auto;gap:5px}
+.nav button{white-space:nowrap;width:auto;padding:9px 12px;margin:0;font-size:11px}
+.topbar{height:55px;padding:0 12px}
+.content{padding:12px}
+.grid{gap:8px}
+.card{padding:12px}
+.card h3{font-size:18px}
+.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#chart{height:380px}
+}
+</style>
 </head>
 <body>
-  <div class="intro" id="intro"><div class="introinner"><div class="intro-logo">K</div><h1>KARANTRADING</h1><p>MARKET LEARNING WORKSPACE</p><div class="bar"><i></i></div></div></div>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand"><div class="mark">K</div><div><strong>KARANTRADING</strong><small>MARKET INTELLIGENCE LAB</small></div></div>
-      <div class="top-actions">
-        <button class="pill live" id="feedBtn" title="Toggle Live API vs Simulated Feed">● LIVE FEED</button>
-        <button class="btn primary" id="installBtn" style="display:none">⬇ Install App</button>
-        <select class="select" id="theme"><option value="dark">Midnight</option><option value="light">Light</option></select>
-        <button class="btn" id="voiceBtn">◖)) Voice</button>
-      </div>
-    </header>
-    <div class="layout">
-      <aside class="sidebar">
-        <div class="navlabel">WORKSPACE</div>
-        <nav class="nav">
-          <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
-          <button data-page="markets"><span class="ico">◈</span>Market board</button>
-          <button data-page="analysis"><span class="ico">⌁</span>Technical study</button>
-          <button data-page="watch"><span class="ico">☆</span>Watchlist</button>
-          <button data-page="learn"><span class="ico">▤</span>Learning centre</button>
-          <button data-page="settings"><span class="ico">⚙</span>Settings</button>
-        </nav>
-        <div class="side-note" id="sideStatus"><b>Live Market Feed</b><br>Connected to public FX &amp; Crypto rates.<br><br>Auto-updating live ticks.</div>
-      </aside>
-      <main class="main">
-        <section class="page active" id="overview">
-          <div class="pagehead"><div><div class="eyebrow">Your workspace / overview</div><h1>Market overview</h1><p class="sub">Real-time market prices paired with technical indicators and practice execution.</p></div><span class="tag" id="modeTag">LIVE MARKET DATA</span></div>
-          <div class="grid stats">
-            <div class="card stat"><div class="label">Markets tracked</div><div class="value">10</div><div class="hint">FX pairs &amp; Crypto</div></div>
-            <div class="card stat"><div class="label">Selected instrument</div><div class="value" id="selectedStat">EUR/USD</div><div class="hint">Active chart</div></div>
-            <div class="card stat"><div class="label">Candles displayed</div><div class="value" id="candleCount">80</div><div class="hint">Price series</div></div>
-            <div class="card stat"><div class="label">Study timeframe</div><div class="value" id="tfStat">1H</div><div class="hint">Visualisation setting</div></div>
-          </div>
-          <div class="grid two">
-            <div class="card">
-              <div class="cardhead">
-                <div><h2 id="chartTitle">EUR/USD · Live candlestick chart</h2><div class="muted tiny" id="syncTime">Connecting to live feed…</div></div>
-                <select class="select" id="marketSelect">
-                  <option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option>
-                  <option>USD/CAD</option><option>EUR/GBP</option><option>NZD/USD</option><option>USD/CHF</option>
-                  <option>BTC/USD</option><option>ETH/USD</option>
-                </select>
-              </div>
-              <div class="chart-tools">
-                <div class="tf-group" id="timeframes">
-                  <button data-tf="15M">15m</button>
-                  <button data-tf="1H" class="active">1h</button>
-                  <button data-tf="4H">4h</button>
-                  <button data-tf="1D">1d</button>
-                  <button id="stepBtn" title="Advance 1 candle">+1 Candle</button>
-                  <button id="refreshBtn">↻ Sync Live</button>
-                </div>
-                <div class="legend">
-                  <span><i class="dot" style="background:#49e0d0"></i>EMA 20</span>
-                  <span><i class="dot" style="background:#f5d27a"></i>EMA 50</span>
-                </div>
-              </div>
-              <div class="chartbox" id="chartBox">
-                <canvas id="chart"></canvas>
-                <div class="ohlc-bar" id="ohlcBar">Touch or hover chart to inspect candle OHLC</div>
-              </div>
-              <div class="sim-bar">
-                <div class="sim-stats">
-                  <div><span>Practice Balance</span><b id="simBal">$10,000.00</b></div>
-                  <div><span>Active Position</span><b id="simPos">None</b></div>
-                  <div><span>Open P&amp;L</span><b id="simPnl">$0.00</b></div>
-                </div>
-                <div class="sim-actions">
-                  <button class="btn buy" id="buyBtn">Practice Buy</button>
-                  <button class="btn sell" id="sellBtn">Practice Sell</button>
-                  <button class="btn" id="closeBtn" disabled>Close Position</button>
-                </div>
-              </div>
-              <div class="chart-foot"><span id="feedFootnote">Live market feed active</span><span id="lastPrice">Latest price: —</span></div>
-            </div>
-            <div class="card"><div class="cardhead"><h2>Market watch</h2><span class="tag">LIVE RATES</span></div><div class="watchlist" id="watchlist"></div></div>
-          </div>
-          <div class="grid obsgrid">
-            <div class="metric"><span>EMA 20</span><b id="ema20">—</b></div>
-            <div class="metric"><span>EMA 50</span><b id="ema50">—</b></div>
-            <div class="metric"><span>RSI 14</span><b id="rsi">—</b></div>
-            <div class="metric"><span>ATR 14</span><b id="atr">—</b></div>
-          </div>
-          <div class="grid sectiongrid">
-            <div class="observation"><h3>Trend structure</h3><p id="trendText">Calculating series…</p></div>
-            <div class="observation"><h3>Momentum study</h3><p id="momentumText">Calculating series…</p></div>
-            <div class="observation"><h3>Volatility context</h3><p id="volText">Calculating series…</p></div>
-            <div class="observation"><h3>Price range</h3><p id="rangeText">Calculating series…</p></div>
-          </div>
-          <div class="notice">Market Learning &amp; Practice Workspace. Live spot prices are sourced from public market feeds for educational analysis and paper-trading practice.</div>
-        </section>
 
-        <section class="page" id="markets">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / instruments</div><h1>Market board</h1><p class="sub">Compare live spot rates across major forex pairs and cryptocurrencies.</p></div></div>
-          <div class="card"><div class="cardhead"><h2>Instrument list</h2><span class="tag">10 INSTRUMENTS</span></div><div class="market-list" id="marketBoard"></div></div>
-        </section>
+<div id="intro">
+ <div>
+  <div class="intro-logo">K</div>
+  <h1>KARANTRADING</h1>
+  <p>MARKET LEARNING WORKSPACE</p>
+  <div class="loader"><span></span></div>
+  <small>Preparing your workspace...</small>
+ </div>
+</div>
 
-        <section class="page" id="analysis">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / indicators</div><h1>Technical study</h1><p class="sub">Understand what each calculation measures.</p></div></div>
-          <div class="grid learn-grid">
-            <div class="card learn-card"><h3>EMA 20</h3><p>An exponentially weighted average of recent closing prices. It reacts more quickly to recent observations than a simple average.</p></div>
-            <div class="card learn-card"><h3>EMA 50</h3><p>A longer lookback average used to study broader price structure. It is descriptive, not predictive.</p></div>
-            <div class="card learn-card"><h3>RSI 14</h3><p>A momentum oscillator calculated from average gains and losses over 14 periods.</p></div>
-            <div class="card learn-card"><h3>MACD</h3><p>The difference between two exponential averages (12 and 26 periods), compared against a 9-period signal EMA.</p></div>
-            <div class="card learn-card"><h3>ATR 14</h3><p>Average True Range estimates recent price movement range. It measures volatility, not direction.</p></div>
-            <div class="card learn-card"><h3>Support and resistance</h3><p>Areas where historical prices have repeatedly paused or turned. These are approximate observations.</p></div>
-          </div>
-          <div class="card" style="margin-top:14px"><div class="cardhead"><h2>Current calculations</h2><span class="tag">AUTO-CALCULATED</span></div><table class="table"><thead><tr><th>Measure</th><th>Reading</th><th>What it describes</th></tr></thead><tbody id="indicatorTable"></tbody></table></div>
-        </section>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">
+  <div class="logo-icon">K</div>
+  <div><strong>KARANTRADING</strong><small>MARKET WORKSPACE</small></div>
+ </div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard">▦ Dashboard</button>
+  <button data-page="markets">◈ Markets</button>
+  <button data-page="portfolio">▣ Virtual Portfolio</button>
+  <button data-page="history">◷ Activity History</button>
+  <button data-page="learning">◎ Learning Centre</button>
+ </nav>
+ <div class="nav-label">PREFERENCES</div>
+ <nav class="nav">
+  <button id="themeSide">☼ Change Theme</button>
+  <button id="voiceSide">♫ Voice Assistant</button>
+ </nav>
+</aside>
 
-        <section class="page" id="watch">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / saved instruments</div><h1>Watchlist</h1><p class="sub">Choose an instrument to inspect its chart.</p></div></div>
-          <div class="card"><div class="cardhead"><h2>Available instruments</h2><span class="tag">LIVE WATCH</span></div><div class="market-list" id="watchPage"></div></div>
-        </section>
+<div class="main">
+<header class="topbar">
+ <h2 id="pageTitle">Dashboard</h2>
+ <div class="actions">
+  <button id="themeBtn">☀</button>
+  <button id="installBtn" class="primary hidden">Install</button>
+ </div>
+</header>
 
-        <section class="page" id="learn">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / education</div><h1>Learning centre</h1><p class="sub">A short guide to reading charts and understanding indicators.</p></div></div>
-          <div class="grid learn-grid">
-            <div class="card learn-card"><h3>1 · Candlesticks</h3><p>Each candle summarises opening, high, low and closing values for one interval. The body shows open-to-close; wicks show the full range.</p></div>
-            <div class="card learn-card"><h3>2 · Timeframes</h3><p>A timeframe sets how much time each candle represents. Shorter intervals show more detail and can look noisier.</p></div>
-            <div class="card learn-card"><h3>3 · Trend context</h3><p>Study sequences of highs and lows over several candles. A short sample can be misleading.</p></div>
-            <div class="card learn-card"><h3>4 · Momentum</h3><p>Momentum indicators describe the pace of recent changes. They do not guarantee continuation.</p></div>
-            <div class="card learn-card"><h3>5 · Volatility</h3><p>Volatility describes how widely values move. A larger range does not indicate a certain direction.</p></div>
-            <div class="card learn-card"><h3>6 · Practice Simulation</h3><p>Use Buy/Sell practice controls on live or simulated ticks to test risk management without risking real capital.</p></div>
-          </div>
-        </section>
+<main class="content">
 
-        <section class="page" id="settings">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / preferences</div><h1>Settings</h1><p class="sub">Manage appearance, live data feed, and practice balance.</p></div></div>
-          <div class="card">
-            <div class="cardhead"><h2>Appearance</h2></div>
-            <p class="muted">Choose a workspace background.</p>
-            <select class="select" id="theme2"><option value="dark">Midnight blue</option><option value="light">Light</option></select>
-            <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-            <div class="cardhead"><h2>Data &amp; Practice Simulator</h2></div>
-            <p class="muted">Sync live market prices or reset your $10,000 practice account.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn primary" id="newSamples">Force Sync Live Markets</button>
-              <button class="btn" id="resetSimBtn">Reset $10,000 practice balance</button>
-            </div>
-          </div>
-        </section>
+<section class="page active" id="dashboard">
+ <div class="welcome">
+  <h1>Welcome to KaranTrading</h1>
+  <p>Your market monitoring and virtual learning workspace.</p>
+  <div class="status" id="connection">● Checking internet connection...</div>
+ </div>
 
-        <div class="footer">KaranTrading · Market Learning Workspace · Live Spot &amp; Practice Mode</div>
-      </main>
-    </div>
+ <div class="grid">
+  <div class="card"><small>Virtual Starting Balance</small><h3 id="starting">$10,000.00</h3><p>Fictional learning funds</p></div>
+  <div class="card"><small>Virtual Cash</small><h3 id="cash">$10,000.00</h3><p>Available simulator balance</p></div>
+  <div class="card"><small>Portfolio Value</small><h3 id="portfolioValue">$10,000.00</h3><p>Cash plus recorded holdings</p></div>
+  <div class="card"><small>Recorded Activities</small><h3 id="activityCount">0</h3><p>Virtual portfolio events</p></div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h3>Market Watchlist</h3><button data-goto="markets">View Markets →</button></div>
+  <div class="market-grid">
+   <button class="market" data-symbol="FX:EURUSD" data-name="EUR/USD"><strong>EUR/USD</strong><small>Euro / US Dollar</small></button>
+   <button class="market" data-symbol="FX:GBPUSD" data-name="GBP/USD"><strong>GBP/USD</strong><small>British Pound / US Dollar</small></button>
+   <button class="market" data-symbol="FX:USDJPY" data-name="USD/JPY"><strong>USD/JPY</strong><small>US Dollar / Japanese Yen</small></button>
+   <button class="market" data-symbol="FX:USDKES" data-name="USD/KES"><strong>USD/KES</strong><small>US Dollar / Kenyan Shilling</small></button>
+   <button class="market" data-symbol="BITSTAMP:BTCUSD" data-name="BTC/USD"><strong>BTC/USD</strong><small>Bitcoin / US Dollar</small></button>
+   <button class="market" data-symbol="COINBASE:ETHUSD" data-name="ETH/USD"><strong>ETH/USD</strong><small>Ethereum / US Dollar</small></button>
   </div>
+ </div>
 
-  <script>
-    const names=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','EUR/GBP','NZD/USD','USD/CHF','BTC/USD','ETH/USD'];
-    const bases={'EUR/USD':1.0842,'GBP/USD':1.2710,'USD/JPY':149.25,'AUD/USD':.6540,'USD/CAD':1.3610,'EUR/GBP':.8520,'NZD/USD':.6120,'USD/CHF':.8830,'BTC/USD':94500,'ETH/USD':3420};
-    const tfScale={'15M':0.45,'1H':0.9,'4H':1.7,'1D':3.0};
-    let market='EUR/USD',tf='1H',store={},seed=7,hoverIdx=-1,isLive=true;
-    let balance=10000,position=null,deferredPrompt=null;
-    const $=id=>document.getElementById(id);
+ <div class="section">
+  <div class="section-head"><h3>Market Chart</h3><span style="font-size:11px;color:var(--muted)">TradingView</span></div>
+  <div class="chartbox">
+   <div class="chart-head">
+    <h3 id="chartName">EUR/USD</h3>
+    <div class="timeframes">
+     <button data-interval="1" class="active">1m</button>
+     <button data-interval="5">5m</button>
+     <button data-interval="15">15m</button>
+     <button data-interval="60">1H</button>
+     <button data-interval="240">4H</button>
+     <button data-interval="D">1D</button>
+    </div>
+   </div>
+   <div id="chart"></div>
+   <div class="note">Charts are provided by TradingView. Market availability and data delays depend on the provider.</div>
+  </div>
+ </div>
+</section>
 
-    window.addEventListener('beforeinstallprompt',(e)=>{
-      e.preventDefault();
-      deferredPrompt=e;
-      $('installBtn').style.display='inline-block';
-    });
-    $('installBtn').addEventListener('click',async()=>{
-      if(!deferredPrompt)return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt=null;
-      $('installBtn').style.display='none';
-    });
+<section class="page" id="markets">
+ <div class="welcome"><h1>Market Explorer</h1><p>Select a market to view its chart.</p></div>
+ <div class="market-grid" id="marketExplorer">
+  <button class="market" data-symbol="FX:EURUSD" data-name="EUR/USD"><strong>EUR/USD</strong><small>Euro / US Dollar</small></button>
+  <button class="market" data-symbol="FX:GBPUSD" data-name="GBP/USD"><strong>GBP/USD</strong><small>British Pound / US Dollar</small></button>
+  <button class="market" data-symbol="FX:USDJPY" data-name="USD/JPY"><strong>USD/JPY</strong><small>US Dollar / Japanese Yen</small></button>
+  <button class="market" data-symbol="FX:USDKES" data-name="USD/KES"><strong>USD/KES</strong><small>US Dollar / Kenyan Shilling</small></button>
+  <button class="market" data-symbol="BITSTAMP:BTCUSD" data-name="BTC/USD"><strong>BTC/USD</strong><small>Bitcoin / US Dollar</small></button>
+  <button class="market" data-symbol="COINBASE:ETHUSD" data-name="ETH/USD"><strong>ETH/USD</strong><small>Ethereum / US Dollar</small></button>
+ </div>
+ <div class="section chartbox">
+  <div class="chart-head"><h3 id="marketChartName">EUR/USD</h3></div>
+  <div id="marketChart" style="height:420px"></div>
+ </div>
+</section>
 
-    function rng(){seed=(seed*9301+49297)%233280;return seed/233280}
-    function nextCandle(pair,prevClose,targetClose=null){
-      let base=bases[pair],mult=tfScale[tf]||1;
-      let drift=targetClose!==null?(targetClose-prevClose):((rng()-.49)*base*.0015*mult);
-      let open=prevClose;
-      let close=targetClose!==null?targetClose:Math.max(base*.5,open+drift);
-      let wiggle=base*(.0002+rng()*.0005)*mult;
-      let high=Math.max(open,close)+wiggle*rng();
-      let low=Math.min(open,close)-wiggle*rng();
-      return{open,high,low,close};
-    }
+<section class="page" id="portfolio">
+ <div class="welcome"><h1>Virtual Portfolio</h1><p>Track fictional funds and hypothetical portfolio records. No real orders are placed.</p></div>
+ <div class="grid">
+  <div class="card"><small>Starting Funds</small><h3>$10,000.00</h3><p>Initial simulator amount</p></div>
+  <div class="card"><small>Available Cash</small><h3 id="portfolioCash">$10,000.00</h3><p>Fictional cash balance</p></div>
+  <div class="card"><small>Recorded Holdings</small><h3 id="holdingCount">0</h3><p>Educational entries</p></div>
+  <div class="card"><small>Activity Records</small><h3 id="portfolioActivities">0</h3><p>Saved simulator events</p></div>
+ </div>
+ <div class="section two">
+  <div class="card">
+   <h3>Portfolio Overview</h3>
+   <p style="margin-top:12px">Your virtual balance and activity are saved locally on this device. The simulator does not connect to a broker.</p>
+   <div style="margin-top:18px"><small>Portfolio cash</small><h3 id="portfolioCashLarge">$10,000.00</h3></div>
+   <button id="resetPortfolio" style="margin-top:12px">Reset virtual portfolio</button>
+  </div>
+  <div class="card">
+   <h3>Virtual Portfolio Journal</h3>
+   <label>Market being studied</label>
+   <select id="journalMarket">
+    <option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/KES</option><option>BTC/USD</option><option>ETH/USD</option>
+   </select>
+   <label>Hypothetical observation</label>
+   <input id="journalNote" placeholder="Write what you observed">
+   <label>Observation category</label>
+   <select id="journalCategory"><option>Trend study</option><option>Volatility study</option><option>Support and resistance</option><option>General learning</option></select>
+   <button class="primary" id="saveJournal">Save observation</button>
+  </div>
+ </div>
+</section>
 
-    function buildSeriesAround(pair,anchorPrice){
-      let arr=[],p=anchorPrice;
-      for(let i=0;i<80;i++){
-        let c=nextCandle(pair,p);
-        arr.unshift({open:c.close,high:c.high,low:c.low,close:c.open});
-        p=c.close;
-      }
-      arr[arr.length-1].close=anchorPrice;
-      arr[arr.length-1].high=Math.max(arr[arr.length-1].high,anchorPrice);
-      arr[arr.length-1].low=Math.min(arr[arr.length-1].low,anchorPrice);
-      return arr;
-    }
+<section class="page" id="history">
+ <div class="welcome"><h1>Activity History</h1><p>Your saved virtual learning journal.</p></div>
+ <div class="card">
+  <div class="section-head"><h3>Recorded Observations</h3><button id="clearHistory">Clear history</button></div>
+  <div style="overflow:auto">
+   <table><thead><tr><th>Date</th><th>Market</th><th>Category</th><th>Observation</th></tr></thead><tbody id="historyRows"><tr><td colspan="4" class="empty">No saved observations yet.</td></tr></tbody></table>
+  </div>
+ </div>
+</section>
 
-    function initAllSeries(){names.forEach(n=>{store[n]=buildSeriesAround(n,bases[n]);});}
-    function getSeries(){return store[market];}
+<section class="page" id="learning">
+ <div class="welcome"><h1>Learning Centre</h1><p>Explore common market-analysis concepts.</p></div>
+ <div class="grid">
+  <div class="card"><small>01 / INDICATORS</small><h3>EMA</h3><p>An exponential moving average gives more weight to recent prices.</p></div>
+  <div class="card"><small>02 / PRICE ACTION</small><h3>Market Structure</h3><p>Study swing highs, swing lows and changes in price behaviour.</p></div>
+  <div class="card"><small>03 / VOLATILITY</small><h3>ATR</h3><p>Average True Range is a measure of historical price volatility.</p></div>
+  <div class="card"><small>04 / MOMENTUM</small><h3>RSI</h3><p>Relative Strength Index is a momentum indicator. It is not a guarantee of future movement.</p></div>
+ </div>
+ <div class="section card">
+  <h3>Voice Assistant</h3>
+  <p style="margin:10px 0">Hear a short explanation of your current workspace.</p>
+  <button class="primary" id="speakLearning">Read workspace summary</button>
+ </div>
+</section>
 
-    async function fetchLiveMarkets(){
-      try{
-        const [fxRes,cryptoRes]=await Promise.all([
-          fetch('https://er-api.com'),
-          fetch('https://coingecko.com')
-        ]);
-        if(fxRes.ok){
-          const fx=await fxRes.json();
-          const r=fx.rates;
-          if(r&&r.EUR){
-            bases['EUR/USD']=1/r.EUR;
-            bases['GBP/USD']=1/r.GBP;
-            bases['USD/JPY']=r.JPY;
-            bases['AUD/USD']=1/r.AUD;
-            bases['USD/CAD']=r.CAD;
-            bases['EUR/GBP']=r.GBP/r.EUR;
-            bases['NZD/USD']=1/r.NZD;
-            bases['USD/CHF']=r.CHF;
-          }
-        }
-        if(cryptoRes.ok){
-          const cr=await cryptoRes.json();
-          if(cr.bitcoin?.usd)bases['BTC/USD']=cr.bitcoin.usd;
-          if(cr.ethereum?.usd)bases['ETH/USD']=cr.ethereum.usd;
-        }
-        names.forEach(n=>{
-          if(!store[n]||store[n].length===0){
-            store[n]=buildSeriesAround(n,bases[n]);
-          }else{
-            let s=store[n],last=s[s.length-1];
-            let jitter=bases[n]*((Math.random()-0.5)*0.00025);
-            let livePrice=bases[n]+jitter;
-            last.close=livePrice;
-            last.high=Math.max(last.high,livePrice);
-            last.low=Math.min(last.low,livePrice);
-          }
-        });
-        const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-        $('syncTime').textContent=`Live spot synced · ${now}`;
-        $('feedFootnote').textContent='Live market feed connected (auto-ticks every 12s)';
-        update();
-      }catch(err){
-        $('syncTime').textContent='Offline/fallback mode · Simulated ticks active';
-        tickSimulated();
-      }
-    }
+<footer>KARANTRADING © 2026<br><br>Educational market monitoring and virtual journaling only. No real trading or broker connection.</footer>
+</main>
+</div>
+</div>
 
-    function tickSimulated(){
-      names.forEach(n=>{
-        let s=store[n],last=s[s.length-1];
-        let move=bases[n]*((Math.random()-0.495)*0.0006);
-        last.close=Math.max(bases[n]*0.5,last.close+move);
-        last.high=Math.max(last.high,last.close);
-        last.low=Math.min(last.low,last.close);
-      });
-      update();
-    }
+<script>
+const STARTING_BALANCE=10000;
+let currentSymbol="FX:EURUSD";
+let currentName="EUR/USD";
+let currentInterval="1";
+let deferredInstallPrompt=null;
 
-    function avg(a){return a.reduce((x,y)=>x+y,0)/Math.max(1,a.length)}
-    function emaSeries(vals,n){
-      let k=2/(n+1),out=[vals[0]];
-      for(let i=1;i<vals.length;i++)out.push(vals[i]*k+out[i-1]*(1-k));
-      return out;
-    }
-    function rsi(vals,n=14){
-      let gains=0,loss=0;
-      for(let i=Math.max(1,vals.length-n);i<vals.length;i++){
-        let d=vals[i]-vals[i-1];
-        if(d>0)gains+=d;else loss-=d;
-      }
-      let periods=Math.min(n,vals.length-1),ag=gains/periods,al=loss/periods;
-      return al===0?100:100-100/(1+ag/al);
-    }
-    function atr(c,n=14){
-      let tr=[];
-      for(let i=Math.max(1,c.length-n);i<c.length;i++){
-        tr.push(Math.max(c[i].high-c[i].low,Math.abs(c[i].high-c[i-1].close),Math.abs(c[i].low-c[i-1].close)));
-      }
-      return avg(tr);
-    }
-    function fmt(v,pair=market){
-      if(pair==='BTC/USD'||pair==='ETH/USD')return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-      return v.toFixed(pair.includes('JPY')?3:5);
-    }
+function money(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 
-    function calc(){
-      let s=getSeries(),closes=s.map(x=>x.close);
-      let e20Arr=emaSeries(closes,20),e50Arr=emaSeries(closes,50);
-      let e12Arr=emaSeries(closes,12),e26Arr=emaSeries(closes,26);
-      let macdArr=e12Arr.map((v,i)=>v-e26Arr[i]);
-      let sigArr=emaSeries(macdArr,9);
-      let r=rsi(closes),a=atr(s),last=closes.at(-1);
-      let hi=Math.max(...s.slice(-20).map(x=>x.high)),lo=Math.min(...s.slice(-20).map(x=>x.low));
-      return{e20Arr,e50Arr,e20:e20Arr.at(-1),e50:e50Arr.at(-1),r,a,last,hi,lo,macd:macdArr.at(-1),signal:sigArr.at(-1)};
-    }
+function getState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("karan_virtual_state"));
+  if(saved&&typeof saved.cash==="number"&&Array.isArray(saved.entries))return saved;
+ }catch(e){}
+ return {cash:STARTING_BALANCE,entries:[]};
+}
+let state=getState();
 
-    function calcPnl(pos,cur){
-      let diff=pos.side==='BUY'?(cur-pos.entry):(pos.entry-cur);
-      if(pos.pair==='BTC/USD')return diff*0.1;
-      if(pos.pair==='ETH/USD')return diff*1.0;
-      let pipMult=pos.pair.includes('JPY')?100:10000;
-      return(diff*pipMult)*10;
-    }
+function saveState(){
+ localStorage.setItem("karan_virtual_state",JSON.stringify(state));
+ renderState();
+}
+function renderState(){
+ const count=state.entries.length;
+ document.getElementById("starting").textContent=money(STARTING_BALANCE);
+ document.getElementById("cash").textContent=money(state.cash);
+ document.getElementById("portfolioValue").textContent=money(state.cash);
+ document.getElementById("activityCount").textContent=count;
+ document.getElementById("portfolioCash").textContent=money(state.cash);
+ document.getElementById("portfolioCashLarge").textContent=money(state.cash);
+ document.getElementById("holdingCount").textContent="0";
+ document.getElementById("portfolioActivities").textContent=count;
+ const rows=document.getElementById("historyRows");
+ rows.innerHTML="";
+ if(!count){
+  rows.innerHTML='<tr><td colspan="4" class="empty">No saved observations yet.</td></tr>';
+ }else{
+  [...state.entries].reverse().forEach(entry=>{
+   const tr=document.createElement("tr");
+   [entry.date,entry.market,entry.category,entry.note].forEach(value=>{
+    const td=document.createElement("td");
+    td.textContent=value;
+    tr.appendChild(td);
+   });
+   rows.appendChild(tr);
+  });
+ }
+}
+document.getElementById("saveJournal").addEventListener("click",()=>{
+ const note=document.getElementById("journalNote").value.trim();
+ if(!note){alert("Please write an observation first.");return}
+ state.entries.push({
+  date:new Date().toLocaleString(),
+  market:document.getElementById("journalMarket").value,
+  category:document.getElementById("journalCategory").value,
+  note:note
+ });
+ document.getElementById("journalNote").value="";
+ saveState();
+ alert("Observation saved to your virtual learning journal.");
+});
+document.getElementById("resetPortfolio").addEventListener("click",()=>{
+ if(!confirm("Reset your virtual portfolio and saved observations?"))return;
+ state={cash:STARTING_BALANCE,entries:[]};
+ saveState();
+});
+document.getElementById("clearHistory").addEventListener("click",()=>{
+ if(!confirm("Clear all saved learning observations?"))return;
+ state.entries=[];
+ saveState();
+});
 
-    function updateSimulator(){
-      $('simBal').textContent='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-      if(!position){
-        $('simPos').textContent='None';
-        $('simPnl').textContent='$0.00';
-        $('simPnl').className='';
-        $('closeBtn').disabled=true;
-      }else{
-        let cur=store[position.pair].at(-1).close;
-        let pnl=calcPnl(position,cur);
-        $('simPos').textContent=`${position.side} ${position.pair} @ ${fmt(position.entry,position.pair)}`;
-        $('simPnl').textContent=(pnl>=0?'+$':'-$')+Math.abs(pnl).toFixed(2);
-        $('simPnl').className=pnl>=0?'up':'down';
-        $('closeBtn').disabled=false;
-      }
-    }
+function loadChart(target="chart"){
+ const box=document.getElementById(target);
+ if(!box)return;
+ box.innerHTML="";
+ const config={
+  autosize:true,symbol:currentSymbol,interval:currentInterval,
+  timezone:"Africa/Nairobi",
+  theme:document.body.classList.contains("light")?"light":"dark",
+  style:"1",locale:"en",allow_symbol_change:true,
+  calendar:false,support_host:"https://www.tradingview.com"
+ };
+ const script=document.createElement("script");
+ script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+ script.type="text/javascript";
+ script.async=true;
+ script.innerHTML=JSON.stringify(config);
+ box.appendChild(script);
+}
+function selectMarket(card){
+ currentSymbol=card.dataset.symbol;
+ currentName=card.dataset.name;
+ document.querySelectorAll(".market").forEach(el=>el.classList.remove("active"));
+ document.querySelectorAll(".market").forEach(el=>{
+  if(el.dataset.symbol===currentSymbol)el.classList.add("active");
+ });
+ document.getElementById("chartName").textContent=currentName;
+ document.getElementById("marketChartName").textContent=currentName;
+ loadChart("chart");
+ loadChart("marketChart");
+}
+document.querySelectorAll(".market").forEach(card=>{
+ card.addEventListener("click",()=>{
+  selectMarket(card);
+  showPage("dashboard");
+ });
+});
+document.querySelectorAll("[data-interval]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-interval]").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  currentInterval=button.dataset.interval;
+  loadChart("chart");
+  loadChart("marketChart");
+ });
+});
 
-    function draw(){
-      let s=getSeries(),z=calc();
-      let c=$('chart'),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;
-      c.width=rect.width*dpr;c.height=rect.height*dpr;
-      let x=c.getContext('2d');x.scale(dpr,dpr);
-      let w=rect.width,h=rect.height,pad={l:12,r:62,t:16,b:22},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
-      let min=Math.min(...s.map(v=>v.low),...z.e20Arr,...z.e50Arr);
-      let max=Math.max(...s.map(v=>v.high),...z.e20Arr,...z.e50Arr);
-      let range=max-min||1,y=v=>pad.t+(max-v)/range*ch;
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(name);
+ if(page)page.classList.add("active");
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const titles={dashboard:"Dashboard",markets:"Market Explorer",portfolio:"Virtual Portfolio",history:"Activity History",learning:"Learning Centre"};
+ document.getElementById("pageTitle").textContent=titles[name]||"KaranTrading";
+ if(name==="markets")loadChart("marketChart");
+}
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+document.querySelectorAll("[data-goto]").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.goto));
+});
 
-      x.clearRect(0,0,w,h);
-      x.font='10px system-ui';x.strokeStyle='rgba(140,175,210,.13)';x.fillStyle='#7894b3';
-      let dec=(market==='BTC/USD'||market==='ETH/USD')?1:(market.includes('JPY')?2:4);
-      for(let i=0;i<5;i++){
-        let yy=pad.t+i*ch/4;
-        x.beginPath();x.moveTo(pad.l,yy);x.lineTo(w-pad.r,yy);x.stroke();
-        x.fillText((max-i*range/4).toFixed(dec),w-pad.r+5,yy+3);
-      }
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ const light=document.body.classList.contains("light");
+ document.getElementById("themeBtn").textContent=light?"☾":"☀";
+ document.querySelector('meta[name="theme-color"]').content=light?"#edf3fa":"#071326";
+ loadChart("chart");
+ loadChart("marketChart");
+}
+document.getElementById("themeBtn").addEventListener("click",toggleTheme);
+document.getElementById("themeSide").addEventListener("click",toggleTheme);
 
-      let step=cw/s.length,body=Math.max(2,step*.58);
-      s.forEach((v,i)=>{
-        let xx=pad.l+i*step+step/2,up=v.close>=v.open,col=up?'#35d6a0':'#ff7188';
-        x.strokeStyle=col;x.fillStyle=col;
-        x.beginPath();x.moveTo(xx,y(v.high));x.lineTo(xx,y(v.low));x.stroke();
-        let top=y(Math.max(v.open,v.close)),bh=Math.max(1,Math.abs(y(v.open)-y(v.close)));
-        x.fillRect(xx-body/2,top,body,bh);
-      });
+function speak(){
+ if(!("speechSynthesis" in window)){alert("Voice readout is not supported in this browser.");return}
+ speechSynthesis.cancel();
+ const msg="Welcome to KaranTrading. Your market learning workspace includes market charts, a virtual portfolio and a learning journal. All portfolio records use fictional funds.";
+ speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
+}
+document.getElementById("voiceSide").addEventListener("click",speak);
+document.getElementById("speakLearning").addEventListener("click",speak);
 
-      function drawLine(arr,color){
-        x.strokeStyle=color;x.lineWidth=1.5;x.beginPath();
-        arr.forEach((val,i)=>{
-          let xx=pad.l+i*step+step/2,yy=y(val);
-          if(i===0)x.moveTo(xx,yy);else x.lineTo(xx,yy);
-        });
-        x.stroke();x.lineWidth=1;
-      }
-      drawLine(z.e20Arr,'#49e0d0');
-      drawLine(z.e50Arr,'#f5d27a');
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ document.getElementById("installBtn").classList.remove("hidden");
+});
+document.getElementById("installBtn").addEventListener("click",async()=>{
+ if(!deferredInstallPrompt){alert("Use Chrome menu and choose Add to Home screen if available.");return}
+ deferredInstallPrompt.prompt();
+ await deferredInstallPrompt.userChoice;
+ deferredInstallPrompt=null;
+ document.getElementById("installBtn").classList.add("hidden");
+});
+window.addEventListener("appinstalled",()=>document.getElementById("installBtn").classList.add("hidden"));
 
-      let yy=y(z.last);
-      x.setLineDash([4,4]);x.strokeStyle='#58baff';
-      x.beginPath();x.moveTo(pad.l,yy);x.lineTo(w-pad.r,yy);x.stroke();
-      x.setLineDash([]);
-      x.fillStyle='#247fc2';x.fillRect(w-pad.r+1,yy-9,pad.r-2,18);
-      x.fillStyle='#fff';x.fillText(fmt(z.last),w-pad.r+4,yy+3);
+function connection(){
+ document.getElementById("connection").textContent=navigator.onLine?
+ "● Internet available — chart provider connection is being checked":
+ "● Offline — online charts are unavailable";
+}
+window.addEventListener("online",connection);
+window.addEventListener("offline",connection);
 
-      if(hoverIdx>=0&&hoverIdx<s.length){
-        let hv=s[hoverIdx],hx=pad.l+hoverIdx*step+step/2;
-        x.setLineDash([2,2]);x.strokeStyle='rgba(255,255,255,.35)';
-        x.beginPath();x.moveTo(hx,pad.t);x.lineTo(hx,h-pad.b);x.stroke();
-        x.setLineDash([]);
-        $('ohlcBar').textContent=`#${hoverIdx+1} · O: ${fmt(hv.open)}  H: ${fmt(hv.high)}  L: ${fmt(hv.low)}  C: ${fmt(hv.close)}`;
-      }
-    }
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(err=>console.log(err));
+ });
+}
 
-    function update(){
-      let z=calc(),s=getSeries();
-      $('selectedStat').textContent=market;
-      $('tfStat').textContent=tf;
-      $('candleCount').textContent=s.length;
-      $('chartTitle').textContent=market+(isLive?' · Live market chart':' · Simulated study');
-      $('ema20').textContent=fmt(z.e20);
-      $('ema50').textContent=fmt(z.e50);
-      $('rsi').textContent=z.r.toFixed(1);
-      $('atr').textContent=fmt(z.a);
-      $('lastPrice').textContent='Latest price: '+fmt(z.last);
-      $('trendText').textContent=z.e20>z.e50
-        ?'EMA 20 is above EMA 50, indicating upward short-term average alignment.'
-        :'EMA 20 is below EMA 50, indicating downward short-term average alignment.';
-      $('momentumText').textContent='RSI is '+z.r.toFixed(1)+'. Values above 70 or below 30 highlight strong recent directional stretches.';
-      $('volText').textContent='ATR(14) is '+fmt(z.a)+', estimating average candle range on the '+tf+' timeframe.';
-      $('rangeText').textContent='The latest 20-candle range is '+fmt(z.lo)+' to '+fmt(z.hi)+'.';
-      $('indicatorTable').innerHTML=[
-        ['EMA 20',fmt(z.e20),'Shorter-term exponential average'],
-        ['EMA 50',fmt(z.e50),'Longer-term exponential average'],
-        ['RSI 14',z.r.toFixed(1),'Recent momentum ratio (0–100)'],
-        ['MACD Line',fmt(z.macd),'EMA 12 minus EMA 26'],
-        ['MACD Signal',fmt(z.signal),'9-period EMA of MACD line'],
-        ['ATR 14',fmt(z.a),'Recent true-range volatility'],
-        ['20-candle high',fmt(z.hi),'Highest recent high'],
-        ['20-candle low',fmt(z.lo),'Lowest recent low']
-      ].map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td><td class="muted">'+r[2]+'</td></tr>').join('');
-      draw();
-      renderLists();
-      updateSimulator();
-    }
+renderState();
+connection();
+loadChart("chart");
 
-    function renderLists(){
-      let html=names.map(n=>{
-        let arr=store[n],first=arr[0].open,last=arr.at(-1).close;
-        let pct=((last-first)/first)*100,up=pct>=0;
-        return `<div class="watchrow ${n===market?'active':''}" data-pair="${n}">
-          <div><b>${n}</b><small>${isLive?'Live spot':'Simulated'} (${tf})</small></div>
-          <div class="price">${fmt(last,n)}<span class="chg ${up?'up':'down'}">${up?'+':''}${pct.toFixed(2)}%</span></div>
-        </div>`;
-      }).join('');
-      $('watchlist').innerHTML=html;
-      $('watchPage').innerHTML=html;
-      $('marketBoard').innerHTML=names.map(n=>{
-        let last=store[n].at(-1).close;
-        return `<div class="market-item"><div><b>${n}</b><small>Latest rate: ${fmt(last,n)}</small></div><button class="btn" data-pair="${n}">Open chart</button></div>`;
-      }).join('');
-      document.querySelectorAll('[data-pair]').forEach(el=>el.addEventListener('click',()=>selectMarket(el.dataset.pair)));
-    }
-
-    function selectMarket(n){market=n;$('marketSelect').value=n;hoverIdx=-1;update();showPage('overview')}
-    function showPage(id){
-      document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
-      document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-      window.scrollTo({top:0,behavior:'smooth'});
-    }
-
-    function handlePointer(clientX){
-      let rect=$('chart').getBoundingClientRect(),relX=clientX-rect.left-12,cw=rect.width-74;
-      let idx=Math.floor((relX/cw)*getSeries().length);
-      hoverIdx=(idx>=0&&idx<getSeries().length)?idx:-1;
-      draw();
-    }
-    $('chartBox').addEventListener('mousemove',e=>handlePointer(e.clientX));
-    $('chartBox').addEventListener('touchmove',e=>{if(e.touches[0])handlePointer(e.touches[0].clientX);},{passive:true});
-    $('chartBox').addEventListener('mouseleave',()=>{hoverIdx=-1;$('ohlcBar').textContent='Touch or hover chart to inspect candle OHLC';draw();});
-
-    $('stepBtn').addEventListener('click',()=>{
-      let s=getSeries(),c=nextCandle(market,s.at(-1).close);
-      s.push(c);if(s.length>120)s.shift();
-      update();
-    });
-
-    $('buyBtn').addEventListener('click',()=>{
-      if(position)return;
-      position={side:'BUY',pair:market,entry:getSeries().at(-1).close};
-      updateSimulator();
-    });
-    $('sellBtn').addEventListener('click',()=>{
-      if(position)return;
-      position={side:'SELL',pair:market,entry:getSeries().at(-1).close};
-      updateSimulator();
-    });
-    $('closeBtn').addEventListener('click',()=>{
-      if(!position)return;
-      let cur=store[position.pair].at(-1).close;
-      balance+=calcPnl(position,cur);
-      position=null;
-      updateSimulator();
-    });
-    $('resetSimBtn').addEventListener('click',()=>{balance=10000;position=null;updateSimulator();});
-
-    $('feedBtn').addEventListener('click',()=>{
-      isLive=!isLive;
-      $('feedBtn').textContent=isLive?'● LIVE FEED':'○ SIMULATED';
-      $('feedBtn').classList.toggle('live',isLive);
-      $('modeTag').textContent=isLive?'LIVE MARKET DATA':'SIMULATED DATA';
-      if(isLive)fetchLiveMarkets();else update();
-    });
-
-    document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-    $('marketSelect').addEventListener('change',e=>selectMarket(e.target.value));
-    $('timeframes').querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{
-      tf=b.dataset.tf;
-      $('timeframes').querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('active',x===b));
-      names.forEach(n=>{store[n]=buildSeriesAround(n,store[n]?.at(-1)?.close||bases[n]);});
-      update();
-    }));
-
-    $('refreshBtn').addEventListener('click',()=>{if(isLive)fetchLiveMarkets();else{store[market]=buildSeriesAround(market,bases[market]);update();}});
-    $('newSamples').addEventListener('click',()=>{fetchLiveMarkets();});
-
-    function setTheme(v){
-      document.body.classList.toggle('light',v==='light');
-      $('theme').value=v;$('theme2').value=v;
-      localStorage.setItem('kt_theme',v);
-      setTimeout(draw,30);
-    }
-    $('theme').addEventListener('change',e=>setTheme(e.target.value));
-    $('theme2').addEventListener('change',e=>setTheme(e.target.value));
-
-    $('voiceBtn').addEventListener('click',()=>{
-      if(!('speechSynthesis'in window)){alert('Voice reading is not supported in this browser.');return;}
-      let z=calc();
-      let msg=new SpeechSynthesisUtterance(`KaranTrading. ${market} on the ${tf} timeframe. Current price is ${fmt(z.last)}, with RSI at ${z.r.toFixed(0)}.`);
-      speechSynthesis.cancel();speechSynthesis.speak(msg);
-    });
-
-    window.addEventListener('resize',draw);
-    let saved=localStorage.getItem('kt_theme');if(saved)setTheme(saved);
-    initAllSeries();
-    update();
-    fetchLiveMarkets();
-    setInterval(()=>{if(isLive)fetchLiveMarkets();else tickSimulated();},12000);
-    setTimeout(()=>$('intro').classList.add('hide'),1200);
-  </script>
-  <script>
-    if("serviceWorker"in navigator){
-      window.addEventListener("load",()=>{
-        navigator.serviceWorker.register("./sw.js").catch(()=>{});
-      });
-    }
-  </script>
+setTimeout(()=>{
+ const intro=document.getElementById("intro");
+ intro.style.opacity="0";
+ setTimeout(()=>intro.remove(),600);
+},1700);
+</script>
 </body>
 </html>
+
 
 
 
