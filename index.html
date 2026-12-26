@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1120">
+<meta name="description" content="KaranTrading - Market intelligence and educational simulation platform.">
+<title>KaranTrading | Market Intelligence</title>
+<style>
+:root{--bg:#09111f;--panel:#151f32;--inner:#0d192b;--line:#293b56;--text:#edf3ff;--muted:#9aabc4;--blue:#548cff;--green:#39d69a;--red:#ff7185;--yellow:#ffc65c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{color:#75a6ff;font-size:25px;margin:5px 0}
+h2{font-size:17px;margin:5px 0 13px}
+h3{font-size:14px}
+p{line-height:1.5}
+.muted{color:var(--muted);font-size:12px}
+.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:5}
+button{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 13px;font-weight:600;cursor:pointer;margin:3px}
+button.secondary{background:#30415d}
+button.danger{background:#9c3e52}
+input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:var(--inner);color:var(--text);margin:5px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:13px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:var(--inner);padding:12px;border-radius:9px;min-width:0}
+.stat b{display:block;font-size:20px;margin-top:6px;overflow-wrap:anywhere}
+.page{display:none}.page.show{display:block}
+.market{background:var(--inner);border:1px solid var(--line);padding:12px;border-radius:9px;margin:7px 0;cursor:pointer}
+.market.selected{border-color:var(--blue)}
+.market strong{float:right}
+.bar{height:7px;background:#293b56;border-radius:9px;overflow:hidden;margin:8px 0}
+.bar span{height:100%;display:block;background:var(--blue)}
+canvas{width:100%;height:190px;background:var(--inner);border-radius:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#263955;font-size:11px}
+#activity,#alertList,#history,#reports{max-height:260px;overflow:auto;line-height:1.8}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>KaranTrading</h1><div class="muted">Market Intelligence Platform · FINAL 1.0</div></div>
+ <span class="green">● SYSTEM READY</span>
+</header>
+<div class="card">
+ <div class="row"><strong>Welcome to KaranTrading</strong><span class="pill">SIMULATION MODE</span></div>
+ <p class="muted">Explore market data simulations, analytics and educational tools.</p>
+</div>
+<nav>
+ <button onclick="page('home',this)" class="active">Home</button>
+ <button onclick="page('marketsPage',this)">Markets</button>
+ <button onclick="page('analyticsPage',this)">Analytics</button>
+ <button onclick="page('watchPage',this)">Watchlist</button>
+ <button onclick="page('backtestPage',this)">Backtest</button>
+ <button onclick="page('portfolioPage',this)">Portfolio</button>
+ <button onclick="page('calendarPage',this)">Calendar</button>
+ <button onclick="page('alertsPage',this)">Alerts</button>
+ <button onclick="page('settingsPage',this)">Settings</button>
+</nav>
+
+<section id="home" class="page show">
+ <div class="card">
+  <h2>Platform overview</h2>
+  <div class="grid">
+   <div class="stat">Markets<b id="total">8</b></div>
+   <div class="stat">Bullish<b class="green" id="bull">0</b></div>
+   <div class="stat">Bearish<b class="red" id="bear">0</b></div>
+   <div class="stat">Alerts<b id="alertTotal">0</b></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Market scanner</h2>
+  <button id="scannerBtn" onclick="toggleScanner()">Start scanner</button>
+  <span id="scannerStatus" class="muted">Scanner stopped</span>
+  <p class="muted">Generated prices update locally when the scanner is running.</p>
+ </div>
+ <div class="card">
+  <h2>Selected market</h2>
+  <div id="homeMarket">EUR/USD</div>
+  <div class="muted" id="homePrice"></div>
+  <canvas id="chart" width="700" height="260"></canvas>
+  <div class="grid">
+   <div class="stat">Trend<b id="trend">--</b></div>
+   <div class="stat">Momentum<b id="momentum">--</b></div>
+   <div class="stat">Volatility<b id="volatility">--</b></div>
+   <div class="stat">Model score<b id="confidence">--</b></div>
+  </div>
+ </div>
+ <div class="card"><h2>Recent activity</h2><div id="homeActivity" class="muted">No activity yet.</div></div>
+</section>
+
+<section id="marketsPage" class="page">
+ <div class="card">
+  <h2>Market scanner</h2>
+  <input id="marketSearch" placeholder="Search markets..." oninput="renderMarkets()">
+  <select id="marketFilter" onchange="renderMarkets()">
+   <option value="ALL">All classifications</option>
+   <option>BULLISH</option><option>BEARISH</option><option>SIDEWAYS</option>
+  </select>
+  <select id="marketSort" onchange="renderMarkets()">
+   <option value="name">Sort by name</option>
+   <option value="change">Sort by movement</option>
+   <option value="trend">Sort by trend score</option>
+  </select>
+  <div id="marketList"></div>
+ </div>
+</section>
+
+<section id="analyticsPage" class="page">
+ <div class="card">
+  <h2>Market comparison</h2>
+  <label class="muted">First market</label><select id="compareA" onchange="compare()"></select>
+  <label class="muted">Second market</label><select id="compareB" onchange="compare()"></select>
+  <div id="comparison"></div>
+ </div>
+ <div class="card">
+  <h2>Market rankings</h2><div id="rankings"></div>
+  <button onclick="exportMarketData()">Export market CSV</button>
+ </div>
+</section>
+
+<section id="watchPage" class="page">
+ <div class="card">
+  <h2>My watchlist</h2>
+  <select id="watchSelect"></select>
+  <button onclick="addWatch()">Add market</button>
+  <div id="watchList"></div>
+ </div>
+</section>
+
+<section id="backtestPage" class="page">
+ <div class="card">
+  <h2>Strategy backtesting simulator</h2>
+  <p class="muted">Tests a simple moving-average example against generated sample prices.</p>
+  <select id="backMarket"></select>
+  <button onclick="runBacktest()">Run sample backtest</button>
+  <div id="backResult"></div>
+  <h3>Saved reports</h3><div id="reports"></div>
+  <button class="secondary" onclick="exportBacktests()">Export reports CSV</button>
+  <button class="danger" onclick="clearBacktests()">Clear reports</button>
+ </div>
+</section>
+
+<section id="portfolioPage" class="page">
+ <div class="card">
+  <h2>Virtual portfolio simulator</h2>
+  <div class="grid">
+   <div class="stat">Virtual balance<b id="balance">$10,000.00</b></div>
+   <div class="stat">Scenario result<b id="profit">$0.00</b></div>
+  </div>
+  <label class="muted">Scenario market</label><select id="scenarioMarket"></select>
+  <label class="muted">Hypothetical movement (%)</label>
+  <input id="scenarioMove" type="number" min="0.1" max="20" value="1" step="0.1">
+  <label class="muted">Virtual exposure ($)</label>
+  <input id="scenarioExposure" type="number" min="1" max="10000" value="500">
+  <select id="scenarioDirection"><option value="1">Hypothetical positive movement</option><option value="-1">Hypothetical negative movement</option></select>
+  <button onclick="runScenario()">Calculate scenario</button>
+  <button class="secondary" onclick="resetPortfolio()">Reset simulator</button>
+  <div id="scenarioHistory"></div>
+ </div>
+</section>
+
+<section id="calendarPage" class="page">
+ <div class="card">
+  <h2>Sample economic calendar</h2>
+  <p class="muted">These are fictional sample events, not verified announcements.</p>
+  <div class="market"><strong class="yellow">HIGH</strong>Sample interest-rate announcement<br><span class="muted">Illustrative event · No real date</span></div>
+  <div class="market"><strong class="yellow">MEDIUM</strong>Sample inflation report<br><span class="muted">Illustrative event · No real date</span></div>
+  <div class="market"><strong class="green">LOW</strong>Sample business activity report<br><span class="muted">Illustrative event · No real date</span></div>
+ </div>
+</section>
+
+<section id="alertsPage" class="page">
+ <div class="card">
+  <h2>Alert settings</h2>
+  <label class="muted">Movement threshold (%)</label>
+  <input id="threshold" type="number" min="0.1" max="20" value="0.2" step="0.1">
+  <label class="muted">Alert sound</label>
+  <select id="sound"><option value="yes">Enabled</option><option value="no">Disabled</option></select>
+  <button onclick="saveSettings()">Save settings</button>
+ </div>
+ <div class="card">
+  <h2>Alert centre</h2><div id="alertList">No alerts yet.</div>
+  <button class="danger" onclick="clearAlerts()">Clear alerts</button>
+ </div>
+</section>
+
+<section id="settingsPage" class="page">
+ <div class="card">
+  <h2>Personal profile</h2>
+  <label class="muted">Display name</label>
+  <input id="displayName" placeholder="Enter display name">
+  <button onclick="saveProfile()">Save profile</button>
+  <div id="profileMessage" class="muted"></div>
+ </div>
+ <div class="card">
+  <h2>Data backup</h2>
+  <p class="muted">Download a copy of your local settings, watchlist and reports.</p>
+  <button onclick="backupData()">Download backup</button>
+  <button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button>
+  <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreData(event)">
+ </div>
+ <div class="card">
+  <h2>System information</h2>
+  <div id="systemInfo" class="muted"></div>
+  <button class="secondary" onclick="systemCheck()">Run system check</button>
+ </div>
+ <div class="card">
+  <h2>Activity log</h2><div id="activity"></div>
+  <button class="secondary" onclick="clearActivity()">Clear activity</button>
+  <button onclick="exportActivity()">Export activity CSV</button>
+ </div>
+</section>
+
+<footer>
+ KaranTrading FINAL 1.0<br>
+ Educational market simulation. No live market feed, broker connection or real orders.
+</footer>
+
+<script>
+const names=["EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD","EUR/GBP","Volatility 10","Volatility 25"];
+const initial=[1.0842,1.2711,149.52,.6582,1.3612,.8521,1000,2500];
+let markets=names.map((name,i)=>({
+ name,price:initial[i],base:initial[i],change:0,signal:"SIDEWAYS",
+ trend:50,momentum:50,volatility:20,confidence:50,
+ history:Array.from({length:35},(_,j)=>initial[i]*(1+Math.sin(j/4)*.001))
+}));
+let selected=0,running=false,timer=null;
+let watch=JSON.parse(localStorage.getItem("kt_watch")||"[]");
+let alerts=JSON.parse(localStorage.getItem("kt_alerts")||"[]");
+let reports=JSON.parse(localStorage.getItem("kt_reports")||"[]");
+let activity=[];
+let balance=10000,scenarioResult=0;
+let settings=JSON.parse(localStorage.getItem("kt_settings")||'{"threshold":0.2,"sound":"yes"}');
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(v){return "$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function log(s){
+ activity.unshift(new Date().toLocaleTimeString()+" — "+s);
+ activity=activity.slice(0,100);
+ document.getElementById("activity").innerHTML=activity.map(x=>esc(x)).join("<br>");
+ document.getElementById("homeActivity").innerHTML=activity.slice(0,5).map(x=>esc(x)).join("<br>");
+}
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ if(id==="analyticsPage"){renderRankings();compare();}
+ if(id==="watchPage")renderWatch();
+ if(id==="backtestPage")renderReports();
+ if(id==="alertsPage")renderAlerts();
+}
+function tone(){
+ if(settings.sound!=="yes")return;
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const o=c.createOscillator(),g=c.createGain();
+  o.frequency.value=650;g.gain.value=.04;
+  o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);
+  o.onended=()=>c.close();
+ }catch(e){}
+}
+function notify(message){
+ alerts.unshift({time:new Date().toLocaleString(),message});
+ alerts=alerts.slice(0,50);
+ localStorage.setItem("kt_alerts",JSON.stringify(alerts));
+ renderAlerts();
+ document.getElementById("alertTotal").textContent=alerts.length;
+ tone();log("Alert: "+message);
+}
+function updateMarket(m){
+ const old=m.price;
+ const movement=(Math.random()-.5)*.004;
+ m.price=Math.max(.0001,m.price*(1+movement));
+ m.change=(m.price-m.base)/m.base*100;
+ m.history.push(m.price);
+ if(m.history.length>35)m.history.shift();
+ m.signal=m.change>.08?"BULLISH":m.change<-.08?"BEARISH":"SIDEWAYS";
+ m.trend=Math.round(30+Math.random()*65);
+ m.momentum=Math.round(20+Math.random()*75);
+ m.volatility=Math.round(Math.abs(movement)*10000);
+ m.confidence=Math.round(50+Math.random()*45);
+ if(Math.abs((m.price-old)/old*100)>=Number(settings.threshold||.2)){
+  notify(m.name+" simulated movement: "+Math.abs((m.price-old)/old*100).toFixed(3)+"%");
+ }
+}
+function toggleScanner(){
+ running=!running;
+ document.getElementById("scannerBtn").textContent=running?"Stop scanner":"Start scanner";
+ document.getElementById("scannerStatus").textContent=running?"Scanner running":"Scanner stopped";
+ if(running){
+  log("Scanner started.");
+  timer=setInterval(()=>{
+   markets.forEach(updateMarket);
+   renderMarkets();renderSelected();updateStats();renderRankings();compare();
+  },1800);
+ }else{
+  clearInterval(timer);log("Scanner stopped.");
+ }
+}
+function renderMarkets(){
+ const q=document.getElementById("marketSearch").value.toLowerCase();
+ const f=document.getElementById("marketFilter").value;
+ const sort=document.getElementById("marketSort").value;
+ let list=markets.filter(m=>m.name.toLowerCase().includes(q)&&(f==="ALL"||m.signal===f));
+ if(sort==="change")list.sort((a,b)=>b.change-a.change);
+ if(sort==="trend")list.sort((a,b)=>b.trend-a.trend);
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+ document.getElementById("marketList").innerHTML=list.map(m=>`
+ <div class="market ${markets[selected]===m?'selected':''}" onclick="selectMarket('${m.name}')">
+ ${esc(m.name)} <strong class="${m.signal==='BULLISH'?'green':m.signal==='BEARISH'?'red':'yellow'}">${m.signal}</strong>
+ <div class="muted">${m.price.toFixed(m.price>100?2:4)} · ${m.change>=0?'+':''}${m.change.toFixed(3)}%</div></div>`).join("")||"No matching markets.";
+}
+function selectMarket(name){
+ selected=markets.findIndex(m=>m.name===name);
+ renderMarkets();renderSelected();
+}
+function renderSelected(){
+ const m=markets[selected];
+ document.getElementById("homeMarket").textContent=m.name+" · "+m.signal;
+ document.getElementById("homePrice").textContent="Simulated price: "+m.price.toFixed(m.price>100?2:4);
+ document.getElementById("trend").textContent=m.trend+"%";
+ document.getElementById("momentum").textContent=m.momentum+"%";
+ document.getElementById("volatility").textContent=m.volatility;
+ document.getElementById("confidence").textContent=m.confidence+"%";
+ drawChart(m);
+}
+function drawChart(m){
+ const c=document.getElementById("chart"),ctx=c.getContext("2d");
+ ctx.clearRect(0,0,c.width,c.height);
+ const min=Math.min(...m.history),max=Math.max(...m.history),range=max-min||1;
+ ctx.strokeStyle="#548cff";ctx.lineWidth=3;ctx.beginPath();
+ m.history.forEach((v,i)=>{
+  const x=i/(m.history.length-1)*c.width;
+  const y=c.height-20-(v-min)/range*(c.height-40);
+  i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+ });
+ ctx.stroke();
+}
+function updateStats(){
+ document.getElementById("bull").textContent=markets.filter(m=>m.signal==="BULLISH").length;
+ document.getElementById("bear").textContent=markets.filter(m=>m.signal==="BEARISH").length;
+}
+function renderRankings(){
+ const sorted=[...markets].sort((a,b)=>b.trend-a.trend);
+ document.getElementById("rankings").innerHTML=sorted.map((m,i)=>`
+ <div class="market">${i+1}. ${esc(m.name)} — ${m.trend}% trend
+ <div class="bar"><span style="width:${m.trend}%"></span></div></div>`).join("");
+}
+function compare(){
+ const a=markets.find(m=>m.name===document.getElementById("compareA").value)||markets[0];
+ const b=markets.find(m=>m.name===document.getElementById("compareB").value)||markets[1];
+ document.getElementById("comparison").innerHTML=`<div class="grid">
+ <div class="stat">${esc(a.name)}<b>${a.signal}</b><span class="muted">Trend ${a.trend}% · Momentum ${a.momentum}%</span></div>
+ <div class="stat">${esc(b.name)}<b>${b.signal}</b><span class="muted">Trend ${b.trend}% · Momentum ${b.momentum}%</span></div></div>`;
+}
+function addWatch(){
+ const name=document.getElementById("watchSelect").value;
+ if(!watch.includes(name))watch.push(name);
+ localStorage.setItem("kt_watch",JSON.stringify(watch));
+ renderWatch();log(name+" added to watchlist.");
+}
+function removeWatch(name){
+ watch=watch.filter(x=>x!==name);
+ localStorage.setItem("kt_watch",JSON.stringify(watch));renderWatch();
+}
+function renderWatch(){
+ document.getElementById("watchList").innerHTML=watch.map(name=>`
+ <div class="market" onclick="selectMarket('${name}')">${esc(name)}
+ <button class="danger" onclick="event.stopPropagation();removeWatch('${name}')">Remove</button></div>`).join("")||"Your watchlist is empty.";
+}
+function runBacktest(){
+ const m=markets.find(x=>x.name===document.getElementById("backMarket").value)||markets[0];
+ const data=Array.from({length:120},(_,i)=>100+Math.sin(i/5)*4+Math.sin(i/13)*7+(Math.random()-.5)*3);
+ let correct=0,total=0;
+ for(let i=20;i<data.length-1;i++){
+  const short=data.slice(i-5,i).reduce((a,b)=>a+b,0)/5;
+  const long=data.slice(i-20,i).reduce((a,b)=>a+b,0)/20;
+  const prediction=short>long?1:-1;
+  const actual=data[i+1]>data[i]?1:-1;
+  if(prediction===actual)correct++;
+  total++;
+ }
+ const accuracy=correct/total*100;
+ const report={market:m.name,accuracy:accuracy.toFixed(1),samples:total,date:new Date().toLocaleString()};
+ reports.unshift(report);reports=reports.slice(0,30);
+ localStorage.setItem("kt_reports",JSON.stringify(reports));
+ document.getElementById("backResult").innerHTML=`<div class="stat">Sample directional match<b>${accuracy.toFixed(1)}%</b><span class="muted">${total} generated comparisons. Not a forecast.</span></div>`;
+ renderReports();log("Sample backtest completed for "+m.name);
+}
+function renderReports(){
+ document.getElementById("reports").innerHTML=reports.map(r=>`<div class="market">${esc(r.market)} · ${r.accuracy}% sample match<div class="muted">${esc(r.date)}</div></div>`).join("")||"No saved reports.";
+}
+function clearBacktests(){
+ if(!confirm("Clear all saved backtest reports?"))return;
+ reports=[];localStorage.removeItem("kt_reports");renderReports();
+}
+function runScenario(){
+ const move=Math.min(20,Math.max(0,Number(document.getElementById("scenarioMove").value)||0));
+ const exposure=Math.min(10000,Math.max(0,Number(document.getElementById("scenarioExposure").value)||0));
+ const direction=Number(document.getElementById("scenarioDirection").value);
+ const result=exposure*move/100*direction;
+ scenarioResult=result;balance+=result;
+ document.getElementById("balance").textContent=money(balance);
+ document.getElementById("profit").textContent=(result>=0?"+":"")+money(result);
+ const line=document.createElement("div");line.className="market";
+ line.textContent="Hypothetical scenario: "+(result>=0?"+":"")+money(result);
+ document.getElementById("scenarioHistory").prepend(line);
+ log("Virtual portfolio scenario calculated.");
+}
+function resetPortfolio(){
+ if(!confirm("Reset the virtual portfolio to $10,000?"))return;
+ balance=10000;scenarioResult=0;
+ document.getElementById("balance").textContent=money(balance);
+ document.getElementById("profit").textContent="$0.00";
+ document.getElementById("scenarioHistory").innerHTML="";
+}
+function renderAlerts(){
+ document.getElementById("alertList").innerHTML=alerts.map(a=>`<div class="market">${esc(a.message)}<div class="muted">${esc(a.time)}</div></div>`).join("")||"No alerts yet.";
+ document.getElementById("alertTotal").textContent=alerts.length;
+}
+function clearAlerts(){
+ alerts=[];localStorage.removeItem("kt_alerts");renderAlerts();log("Alerts cleared.");
+}
+function saveSettings(){
+ settings.threshold=Math.max(.1,Math.min(20,Number(document.getElementById("threshold").value)||.2));
+ settings.sound=document.getElementById("sound").value;
+ localStorage.setItem("kt_settings",JSON.stringify(settings));
+ log("Settings saved.");alert("Settings saved.");
+}
+function saveProfile(){
+ const name=document.getElementById("displayName").value.trim();
+ localStorage.setItem("kt_profile",name);
+ document.getElementById("profileMessage").textContent=name?"Profile saved locally for "+name+".":"Enter a display name first.";
+}
+function backupData(){
+ const data={app:"KaranTrading",version:"FINAL 1.0",watch,alerts,reports,settings,profile:localStorage.getItem("kt_profile")||""};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="karantrading-backup.json";a.click();URL.revokeObjectURL(url);
+ log("Backup downloaded.");
+}
+function restoreData(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(d.app!=="KaranTrading"||!Array.isArray(d.watch)||!Array.isArray(d.alerts)||!Array.isArray(d.reports))throw Error("Invalid backup file");
+   if(!confirm("Restore this KaranTrading backup?"))return;
+   watch=d.watch.filter(x=>names.includes(x));
+   alerts=d.alerts.slice(0,50);reports=d.reports.slice(0,30);
+   settings=d.settings||settings;
+   localStorage.setItem("kt_watch",JSON.stringify(watch));
+   localStorage.setItem("kt_alerts",JSON.stringify(alerts));
+   localStorage.setItem("kt_reports",JSON.stringify(reports));
+   localStorage.setItem("kt_settings",JSON.stringify(settings));
+   localStorage.setItem("kt_profile",String(d.profile||""));
+   renderWatch();renderAlerts();renderReports();
+   alert("Backup restored.");
+   log("Backup restored.");
+  }catch(e){alert("Could not restore backup: "+e.message);}
+  event.target.value="";
+ };
+ reader.readAsText(file);
+}
+function csv(rows,name){
+ const content=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob([content],{type:"text/csv"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function exportMarketData(){
+ csv([["Market","Signal","Trend","Momentum","Volatility","Confidence"],...markets.map(m=>[m.name,m.signal,m.trend,m.momentum,m.volatility,m.confidence])],"karantrading-markets.csv");
+}
+function exportBacktests(){
+ csv([["Market","Sample match","Samples","Date"],...reports.map(r=>[r.market,r.accuracy,r.samples,r.date])],"karantrading-backtests.csv");
+}
+function exportActivity(){csv([["Activity"],...activity.map(x=>[x])],"karantrading-activity.csv");}
+function clearActivity(){activity=[];document.getElementById("activity").textContent="Activity cleared.";document.getElementById("homeActivity").textContent="No activity yet.";}
+function systemCheck(){
+ let ok=true;
+ try{localStorage.setItem("kt_test","ok");ok=localStorage.getItem("kt_test")==="ok";localStorage.removeItem("kt_test");}catch(e){ok=false;}
+ document.getElementById("systemInfo").textContent="Local storage: "+(ok?"Available":"Unavailable")+" · Markets loaded: "+markets.length+" · Version: FINAL 1.0";
+}
+function init(){
+ const fill=(id)=>document.getElementById(id).innerHTML=markets.map(m=>`<option>${esc(m.name)}</option>`).join("");
+ ["compareA","compareB","watchSelect","backMarket","scenarioMarket"].forEach(fill);
+ document.getElementById("compareB").selectedIndex=1;
+ document.getElementById("threshold").value=settings.threshold;
+ document.getElementById("sound").value=settings.sound;
+ document.getElementById("displayName").value=localStorage.getItem("kt_profile")||"";
+ document.getElementById("total").textContent=markets.length;
+ renderMarkets();renderSelected();updateStats();renderRankings();compare();
+ renderWatch();renderReports();renderAlerts();systemCheck();
+ log("KaranTrading FINAL 1.0 loaded.");
+}
+init();
+</script>
+</body>
+</html>
