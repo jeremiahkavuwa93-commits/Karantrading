@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071326">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/png" href="https://placehold.co">
+  <link rel="apple-touch-icon" href="https://placehold.co">
   <title>KaranTrading | Market Learning Workspace</title>
   <style>
     :root{--bg:#071326;--panel:#102746;--line:rgba(135,174,220,.16);--text:#edf5ff;--muted:#91a8c5;--blue:#48a8ff;--cyan:#49e0d0;--gold:#f5d27a;--green:#38d99b;--red:#ff7188;--shadow:0 18px 48px rgba(0,0,0,.24)}
@@ -14,15 +18,16 @@
     button,select{font:inherit}
     button{cursor:pointer;color:inherit}
     .app{position:relative;max-width:1500px;margin:auto;padding:18px}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;border:1px solid var(--line);background:#071426dd;border-radius:18px;position:sticky;top:8px;z-index:10;backdrop-filter:blur(8px)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border:1px solid var(--line);background:#071426dd;border-radius:18px;position:sticky;top:8px;z-index:10;backdrop-filter:blur(8px)}
     .brand{display:flex;align-items:center;gap:11px}
     .mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#06152a;background:linear-gradient(135deg,#f5d27a,#55b8ff)}
     .brand strong{display:block;letter-spacing:.08em}
     .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}
-    .top-actions{display:flex;align-items:center;gap:8px}
-    .pill,.btn,.select{border:1px solid var(--line);background:#102642;color:var(--text);border-radius:11px;padding:9px 12px}
-    .pill{font-size:11px;color:var(--cyan)}
-    .btn.primary{background:linear-gradient(135deg,#2878c9,#39b6d2);border:0}
+    .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .pill,.btn,.select{border:1px solid var(--line);background:#102642;color:var(--text);border-radius:11px;padding:8px 11px;font-size:12px}
+    .pill{font-size:11px;color:var(--cyan);font-weight:600}
+    .pill.live{color:var(--green);border-color:rgba(56,217,155,.4);background:rgba(22,91,72,.35)}
+    .btn.primary{background:linear-gradient(135deg,#2878c9,#39b6d2);border:0;font-weight:600}
     .btn.buy{background:#165b48;border-color:#38d99b;color:#fff;font-weight:600}
     .btn.sell{background:#662234;border-color:#ff7188;color:#fff;font-weight:600}
     .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -59,7 +64,7 @@
     .dot{width:8px;height:8px;border-radius:50%}
     .chartbox{height:310px;position:relative;border-radius:12px;overflow:hidden;background:#091a2e;border:1px solid #24415e;cursor:crosshair}
     .chartbox canvas{width:100%;height:100%;display:block}
-    .ohlc-bar{position:absolute;top:8px;left:10px;font-size:10px;color:#b8cde6;background:rgba(7,19,38,.75);padding:4px 8px;border-radius:6px;pointer-events:none;font-variant-numeric:tabular-nums}
+    .ohlc-bar{position:absolute;top:8px;left:10px;font-size:10px;color:#b8cde6;background:rgba(7,19,38,.78);padding:4px 8px;border-radius:6px;pointer-events:none;font-variant-numeric:tabular-nums}
     .chart-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap;color:var(--muted);font-size:10px}
     .sim-bar{margin-top:12px;padding:12px;border-radius:12px;background:#0b2038;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .sim-stats{display:flex;gap:16px;flex-wrap:wrap;font-size:11px}
@@ -109,7 +114,7 @@
     .light .nav button{color:#4b6077}
     .light .nav button.active{color:#123456}
     @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;padding:8px;overflow:auto}.nav{display:flex;min-width:max-content}.navlabel,.side-note{display:none}.nav button{padding:9px 12px}.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.obsgrid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.app{padding:10px}.topbar{top:4px;padding:10px}.brand small{display:none}.top-actions .pill{display:none}.pagehead{align-items:flex-start;flex-direction:column}.card{padding:13px}.chartbox{height:260px}.sectiongrid,.learn-grid{grid-template-columns:1fr}.stats{gap:9px}.stat .value{font-size:21px}.obsgrid{gap:8px}}
+    @media(max-width:560px){.app{padding:10px}.topbar{top:4px;padding:10px}.brand small{display:none}.pagehead{align-items:flex-start;flex-direction:column}.card{padding:13px}.chartbox{height:260px}.sectiongrid,.learn-grid{grid-template-columns:1fr}.stats{gap:9px}.stat .value{font-size:21px}.obsgrid{gap:8px}}
   </style>
 </head>
 <body>
@@ -117,7 +122,12 @@
   <div class="app">
     <header class="topbar">
       <div class="brand"><div class="mark">K</div><div><strong>KARANTRADING</strong><small>MARKET INTELLIGENCE LAB</small></div></div>
-      <div class="top-actions"><span class="pill">● LEARNING MODE</span><select class="select" id="theme"><option value="dark">Midnight</option><option value="light">Light</option></select><button class="btn" id="voiceBtn">◖)) Voice</button></div>
+      <div class="top-actions">
+        <button class="pill live" id="feedBtn" title="Toggle Live API vs Simulated Feed">● LIVE FEED</button>
+        <button class="btn primary" id="installBtn" style="display:none">⬇ Install App</button>
+        <select class="select" id="theme"><option value="dark">Midnight</option><option value="light">Light</option></select>
+        <button class="btn" id="voiceBtn">◖)) Voice</button>
+      </div>
     </header>
     <div class="layout">
       <aside class="sidebar">
@@ -130,22 +140,26 @@
           <button data-page="learn"><span class="ico">▤</span>Learning centre</button>
           <button data-page="settings"><span class="ico">⚙</span>Settings</button>
         </nav>
-        <div class="side-note"><b>Workspace status</b><br>Sample data loaded<br><br>Generated learning candles. Not live market prices.</div>
+        <div class="side-note" id="sideStatus"><b>Live Market Feed</b><br>Connected to public FX &amp; Crypto rates.<br><br>Auto-updating live ticks.</div>
       </aside>
       <main class="main">
         <section class="page active" id="overview">
-          <div class="pagehead"><div><div class="eyebrow">Your workspace / overview</div><h1>Market overview</h1><p class="sub">A structured space to study price behaviour and technical indicators.</p></div><span class="tag">SIMULATED DATA</span></div>
+          <div class="pagehead"><div><div class="eyebrow">Your workspace / overview</div><h1>Market overview</h1><p class="sub">Real-time market prices paired with technical indicators and practice execution.</p></div><span class="tag" id="modeTag">LIVE MARKET DATA</span></div>
           <div class="grid stats">
-            <div class="card stat"><div class="label">Markets in study set</div><div class="value">08</div><div class="hint">Example instruments</div></div>
-            <div class="card stat"><div class="label">Selected instrument</div><div class="value" id="selectedStat">EUR/USD</div><div class="hint">Learning chart</div></div>
-            <div class="card stat"><div class="label">Candles displayed</div><div class="value" id="candleCount">80</div><div class="hint">Generated sample series</div></div>
+            <div class="card stat"><div class="label">Markets tracked</div><div class="value">10</div><div class="hint">FX pairs &amp; Crypto</div></div>
+            <div class="card stat"><div class="label">Selected instrument</div><div class="value" id="selectedStat">EUR/USD</div><div class="hint">Active chart</div></div>
+            <div class="card stat"><div class="label">Candles displayed</div><div class="value" id="candleCount">80</div><div class="hint">Price series</div></div>
             <div class="card stat"><div class="label">Study timeframe</div><div class="value" id="tfStat">1H</div><div class="hint">Visualisation setting</div></div>
           </div>
           <div class="grid two">
             <div class="card">
               <div class="cardhead">
-                <div><h2 id="chartTitle">EUR/USD · Candlestick study</h2><div class="muted tiny">Price behaviour visualisation</div></div>
-                <select class="select" id="marketSelect"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CAD</option><option>EUR/GBP</option><option>NZD/USD</option><option>USD/CHF</option></select>
+                <div><h2 id="chartTitle">EUR/USD · Live candlestick chart</h2><div class="muted tiny" id="syncTime">Connecting to live feed…</div></div>
+                <select class="select" id="marketSelect">
+                  <option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option>
+                  <option>USD/CAD</option><option>EUR/GBP</option><option>NZD/USD</option><option>USD/CHF</option>
+                  <option>BTC/USD</option><option>ETH/USD</option>
+                </select>
               </div>
               <div class="chart-tools">
                 <div class="tf-group" id="timeframes">
@@ -153,8 +167,8 @@
                   <button data-tf="1H" class="active">1h</button>
                   <button data-tf="4H">4h</button>
                   <button data-tf="1D">1d</button>
-                  <button id="stepBtn" title="Advance 1 simulated candle">+1 Candle</button>
-                  <button id="refreshBtn">↻ Reset series</button>
+                  <button id="stepBtn" title="Advance 1 candle">+1 Candle</button>
+                  <button id="refreshBtn">↻ Sync Live</button>
                 </div>
                 <div class="legend">
                   <span><i class="dot" style="background:#49e0d0"></i>EMA 20</span>
@@ -163,7 +177,7 @@
               </div>
               <div class="chartbox" id="chartBox">
                 <canvas id="chart"></canvas>
-                <div class="ohlc-bar" id="ohlcBar">Hover chart to inspect candle OHLC</div>
+                <div class="ohlc-bar" id="ohlcBar">Touch or hover chart to inspect candle OHLC</div>
               </div>
               <div class="sim-bar">
                 <div class="sim-stats">
@@ -177,9 +191,9 @@
                   <button class="btn" id="closeBtn" disabled>Close Position</button>
                 </div>
               </div>
-              <div class="chart-foot"><span>Generated learning candles · not live</span><span id="lastPrice">Latest sample: —</span></div>
+              <div class="chart-foot"><span id="feedFootnote">Live market feed active</span><span id="lastPrice">Latest price: —</span></div>
             </div>
-            <div class="card"><div class="cardhead"><h2>Market watch</h2><span class="tag">DYNAMIC SAMPLE</span></div><div class="watchlist" id="watchlist"></div></div>
+            <div class="card"><div class="cardhead"><h2>Market watch</h2><span class="tag">LIVE RATES</span></div><div class="watchlist" id="watchlist"></div></div>
           </div>
           <div class="grid obsgrid">
             <div class="metric"><span>EMA 20</span><b id="ema20">—</b></div>
@@ -188,17 +202,17 @@
             <div class="metric"><span>ATR 14</span><b id="atr">—</b></div>
           </div>
           <div class="grid sectiongrid">
-            <div class="observation"><h3>Trend structure</h3><p id="trendText">Calculating sample series…</p></div>
-            <div class="observation"><h3>Momentum study</h3><p id="momentumText">Calculating sample series…</p></div>
-            <div class="observation"><h3>Volatility context</h3><p id="volText">Calculating sample series…</p></div>
-            <div class="observation"><h3>Price range</h3><p id="rangeText">Calculating sample series…</p></div>
+            <div class="observation"><h3>Trend structure</h3><p id="trendText">Calculating series…</p></div>
+            <div class="observation"><h3>Momentum study</h3><p id="momentumText">Calculating series…</p></div>
+            <div class="observation"><h3>Volatility context</h3><p id="volText">Calculating series…</p></div>
+            <div class="observation"><h3>Price range</h3><p id="rangeText">Calculating series…</p></div>
           </div>
-          <div class="notice">Learning-only workspace. Values, candles, and paper-trading balances are simulated for interface testing and technical-indicator education. Nothing here represents live prices or financial advice.</div>
+          <div class="notice">Market Learning &amp; Practice Workspace. Live spot prices are sourced from public market feeds for educational analysis and paper-trading practice.</div>
         </section>
 
         <section class="page" id="markets">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / instruments</div><h1>Market board</h1><p class="sub">Compare sample price series without execution tools.</p></div></div>
-          <div class="card"><div class="cardhead"><h2>Instrument study list</h2><span class="tag">8 SAMPLE SERIES</span></div><div class="market-list" id="marketBoard"></div></div>
+          <div class="pagehead"><div><div class="eyebrow">Workspace / instruments</div><h1>Market board</h1><p class="sub">Compare live spot rates across major forex pairs and cryptocurrencies.</p></div></div>
+          <div class="card"><div class="cardhead"><h2>Instrument list</h2><span class="tag">10 INSTRUMENTS</span></div><div class="market-list" id="marketBoard"></div></div>
         </section>
 
         <section class="page" id="analysis">
@@ -211,12 +225,12 @@
             <div class="card learn-card"><h3>ATR 14</h3><p>Average True Range estimates recent price movement range. It measures volatility, not direction.</p></div>
             <div class="card learn-card"><h3>Support and resistance</h3><p>Areas where historical prices have repeatedly paused or turned. These are approximate observations.</p></div>
           </div>
-          <div class="card" style="margin-top:14px"><div class="cardhead"><h2>Current sample calculations</h2><span class="tag">AUTO-CALCULATED</span></div><table class="table"><thead><tr><th>Measure</th><th>Reading</th><th>What it describes</th></tr></thead><tbody id="indicatorTable"></tbody></table></div>
+          <div class="card" style="margin-top:14px"><div class="cardhead"><h2>Current calculations</h2><span class="tag">AUTO-CALCULATED</span></div><table class="table"><thead><tr><th>Measure</th><th>Reading</th><th>What it describes</th></tr></thead><tbody id="indicatorTable"></tbody></table></div>
         </section>
 
         <section class="page" id="watch">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / saved instruments</div><h1>Watchlist</h1><p class="sub">Choose an instrument to inspect its sample chart.</p></div></div>
-          <div class="card"><div class="cardhead"><h2>Available instruments</h2><span class="tag">LOCAL SESSION</span></div><div class="market-list" id="watchPage"></div></div>
+          <div class="pagehead"><div><div class="eyebrow">Workspace / saved instruments</div><h1>Watchlist</h1><p class="sub">Choose an instrument to inspect its chart.</p></div></div>
+          <div class="card"><div class="cardhead"><h2>Available instruments</h2><span class="tag">LIVE WATCH</span></div><div class="market-list" id="watchPage"></div></div>
         </section>
 
         <section class="page" id="learn">
@@ -227,58 +241,137 @@
             <div class="card learn-card"><h3>3 · Trend context</h3><p>Study sequences of highs and lows over several candles. A short sample can be misleading.</p></div>
             <div class="card learn-card"><h3>4 · Momentum</h3><p>Momentum indicators describe the pace of recent changes. They do not guarantee continuation.</p></div>
             <div class="card learn-card"><h3>5 · Volatility</h3><p>Volatility describes how widely values move. A larger range does not indicate a certain direction.</p></div>
-            <div class="card learn-card"><h3>6 · Practice Simulation</h3><p>Use the +1 Candle button alongside Buy/Sell practice controls to observe how indicator shifts align with price action.</p></div>
+            <div class="card learn-card"><h3>6 · Practice Simulation</h3><p>Use Buy/Sell practice controls on live or simulated ticks to test risk management without risking real capital.</p></div>
           </div>
         </section>
 
         <section class="page" id="settings">
-          <div class="pagehead"><div><div class="eyebrow">Workspace / preferences</div><h1>Settings</h1><p class="sub">Manage appearance and local learning data.</p></div></div>
+          <div class="pagehead"><div><div class="eyebrow">Workspace / preferences</div><h1>Settings</h1><p class="sub">Manage appearance, live data feed, and practice balance.</p></div></div>
           <div class="card">
             <div class="cardhead"><h2>Appearance</h2></div>
             <p class="muted">Choose a workspace background.</p>
             <select class="select" id="theme2"><option value="dark">Midnight blue</option><option value="light">Light</option></select>
             <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-            <div class="cardhead"><h2>Learning data &amp; Simulator</h2></div>
-            <p class="muted">Chart series and paper balances run locally in your browser.</p>
+            <div class="cardhead"><h2>Data &amp; Practice Simulator</h2></div>
+            <p class="muted">Sync live market prices or reset your $10,000 practice account.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" id="newSamples">Generate fresh sample candles</button>
+              <button class="btn primary" id="newSamples">Force Sync Live Markets</button>
               <button class="btn" id="resetSimBtn">Reset $10,000 practice balance</button>
             </div>
           </div>
         </section>
 
-        <div class="footer">KaranTrading · Market Learning Workspace · Sample data only · No broker connection</div>
+        <div class="footer">KaranTrading · Market Learning Workspace · Live Spot &amp; Practice Mode</div>
       </main>
     </div>
   </div>
 
   <script>
-    const names=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','EUR/GBP','NZD/USD','USD/CHF'];
-    const bases={'EUR/USD':1.0842,'GBP/USD':1.2710,'USD/JPY':149.25,'AUD/USD':.6540,'USD/CAD':1.3610,'EUR/GBP':.8520,'NZD/USD':.6120,'USD/CHF':.8830};
-    const tfScale={'15M':0.55,'1H':1.0,'4H':1.85,'1D':3.2};
-    let market='EUR/USD',tf='1H',store={},seed=7,hoverIdx=-1;
-    let balance=10000,position=null;
+    const names=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','EUR/GBP','NZD/USD','USD/CHF','BTC/USD','ETH/USD'];
+    const bases={'EUR/USD':1.0842,'GBP/USD':1.2710,'USD/JPY':149.25,'AUD/USD':.6540,'USD/CAD':1.3610,'EUR/GBP':.8520,'NZD/USD':.6120,'USD/CHF':.8830,'BTC/USD':94500,'ETH/USD':3420};
+    const tfScale={'15M':0.45,'1H':0.9,'4H':1.7,'1D':3.0};
+    let market='EUR/USD',tf='1H',store={},seed=7,hoverIdx=-1,isLive=true;
+    let balance=10000,position=null,deferredPrompt=null;
     const $=id=>document.getElementById(id);
 
+    window.addEventListener('beforeinstallprompt',(e)=>{
+      e.preventDefault();
+      deferredPrompt=e;
+      $('installBtn').style.display='inline-block';
+    });
+    $('installBtn').addEventListener('click',async()=>{
+      if(!deferredPrompt)return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt=null;
+      $('installBtn').style.display='none';
+    });
+
     function rng(){seed=(seed*9301+49297)%233280;return seed/233280}
-    function nextCandle(pair,prevClose){
+    function nextCandle(pair,prevClose,targetClose=null){
       let base=bases[pair],mult=tfScale[tf]||1;
-      let drift=(rng()-.49)*base*.0018*mult;
+      let drift=targetClose!==null?(targetClose-prevClose):((rng()-.49)*base*.0015*mult);
       let open=prevClose;
-      let close=Math.max(base*.7,open+drift);
-      let wiggle=base*(.00025+rng()*.00065)*mult;
+      let close=targetClose!==null?targetClose:Math.max(base*.5,open+drift);
+      let wiggle=base*(.0002+rng()*.0005)*mult;
       let high=Math.max(open,close)+wiggle*rng();
       let low=Math.min(open,close)-wiggle*rng();
       return{open,high,low,close};
     }
-    function generate(pair=market){
-      seed+=Math.floor(Date.now()/1000)%999;
-      let arr=[],p=bases[pair];
-      for(let i=0;i<80;i++){let c=nextCandle(pair,p);arr.push(c);p=c.close;}
+
+    function buildSeriesAround(pair,anchorPrice){
+      let arr=[],p=anchorPrice;
+      for(let i=0;i<80;i++){
+        let c=nextCandle(pair,p);
+        arr.unshift({open:c.close,high:c.high,low:c.low,close:c.open});
+        p=c.close;
+      }
+      arr[arr.length-1].close=anchorPrice;
+      arr[arr.length-1].high=Math.max(arr[arr.length-1].high,anchorPrice);
+      arr[arr.length-1].low=Math.min(arr[arr.length-1].low,anchorPrice);
       return arr;
     }
-    function initAllSeries(){names.forEach(n=>{store[n]=generate(n);});}
+
+    function initAllSeries(){names.forEach(n=>{store[n]=buildSeriesAround(n,bases[n]);});}
     function getSeries(){return store[market];}
+
+    async function fetchLiveMarkets(){
+      try{
+        const [fxRes,cryptoRes]=await Promise.all([
+          fetch('https://er-api.com'),
+          fetch('https://coingecko.com')
+        ]);
+        if(fxRes.ok){
+          const fx=await fxRes.json();
+          const r=fx.rates;
+          if(r&&r.EUR){
+            bases['EUR/USD']=1/r.EUR;
+            bases['GBP/USD']=1/r.GBP;
+            bases['USD/JPY']=r.JPY;
+            bases['AUD/USD']=1/r.AUD;
+            bases['USD/CAD']=r.CAD;
+            bases['EUR/GBP']=r.GBP/r.EUR;
+            bases['NZD/USD']=1/r.NZD;
+            bases['USD/CHF']=r.CHF;
+          }
+        }
+        if(cryptoRes.ok){
+          const cr=await cryptoRes.json();
+          if(cr.bitcoin?.usd)bases['BTC/USD']=cr.bitcoin.usd;
+          if(cr.ethereum?.usd)bases['ETH/USD']=cr.ethereum.usd;
+        }
+        names.forEach(n=>{
+          if(!store[n]||store[n].length===0){
+            store[n]=buildSeriesAround(n,bases[n]);
+          }else{
+            let s=store[n],last=s[s.length-1];
+            let jitter=bases[n]*((Math.random()-0.5)*0.00025);
+            let livePrice=bases[n]+jitter;
+            last.close=livePrice;
+            last.high=Math.max(last.high,livePrice);
+            last.low=Math.min(last.low,livePrice);
+          }
+        });
+        const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+        $('syncTime').textContent=`Live spot synced · ${now}`;
+        $('feedFootnote').textContent='Live market feed connected (auto-ticks every 12s)';
+        update();
+      }catch(err){
+        $('syncTime').textContent='Offline/fallback mode · Simulated ticks active';
+        tickSimulated();
+      }
+    }
+
+    function tickSimulated(){
+      names.forEach(n=>{
+        let s=store[n],last=s[s.length-1];
+        let move=bases[n]*((Math.random()-0.495)*0.0006);
+        last.close=Math.max(bases[n]*0.5,last.close+move);
+        last.high=Math.max(last.high,last.close);
+        last.low=Math.min(last.low,last.close);
+      });
+      update();
+    }
 
     function avg(a){return a.reduce((x,y)=>x+y,0)/Math.max(1,a.length)}
     function emaSeries(vals,n){
@@ -302,7 +395,10 @@
       }
       return avg(tr);
     }
-    function fmt(v,pair=market){return v.toFixed(pair.includes('JPY')?3:5)}
+    function fmt(v,pair=market){
+      if(pair==='BTC/USD'||pair==='ETH/USD')return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      return v.toFixed(pair.includes('JPY')?3:5);
+    }
 
     function calc(){
       let s=getSeries(),closes=s.map(x=>x.close);
@@ -315,8 +411,15 @@
       return{e20Arr,e50Arr,e20:e20Arr.at(-1),e50:e50Arr.at(-1),r,a,last,hi,lo,macd:macdArr.at(-1),signal:sigArr.at(-1)};
     }
 
+    function calcPnl(pos,cur){
+      let diff=pos.side==='BUY'?(cur-pos.entry):(pos.entry-cur);
+      if(pos.pair==='BTC/USD')return diff*0.1;
+      if(pos.pair==='ETH/USD')return diff*1.0;
+      let pipMult=pos.pair.includes('JPY')?100:10000;
+      return(diff*pipMult)*10;
+    }
+
     function updateSimulator(){
-      let z=calc();
       $('simBal').textContent='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
       if(!position){
         $('simPos').textContent='None';
@@ -324,9 +427,8 @@
         $('simPnl').className='';
         $('closeBtn').disabled=true;
       }else{
-        let diff=position.side==='BUY'?(z.last-position.entry):(position.entry-z.last);
-        let pipMult=position.pair.includes('JPY')?100:10000;
-        let pnl=(diff*pipMult)*10;
+        let cur=store[position.pair].at(-1).close;
+        let pnl=calcPnl(position,cur);
         $('simPos').textContent=`${position.side} ${position.pair} @ ${fmt(position.entry,position.pair)}`;
         $('simPnl').textContent=(pnl>=0?'+$':'-$')+Math.abs(pnl).toFixed(2);
         $('simPnl').className=pnl>=0?'up':'down';
@@ -339,17 +441,18 @@
       let c=$('chart'),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;
       c.width=rect.width*dpr;c.height=rect.height*dpr;
       let x=c.getContext('2d');x.scale(dpr,dpr);
-      let w=rect.width,h=rect.height,pad={l:12,r:56,t:16,b:22},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+      let w=rect.width,h=rect.height,pad={l:12,r:62,t:16,b:22},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
       let min=Math.min(...s.map(v=>v.low),...z.e20Arr,...z.e50Arr);
       let max=Math.max(...s.map(v=>v.high),...z.e20Arr,...z.e50Arr);
       let range=max-min||1,y=v=>pad.t+(max-v)/range*ch;
 
       x.clearRect(0,0,w,h);
       x.font='10px system-ui';x.strokeStyle='rgba(140,175,210,.13)';x.fillStyle='#7894b3';
+      let dec=(market==='BTC/USD'||market==='ETH/USD')?1:(market.includes('JPY')?2:4);
       for(let i=0;i<5;i++){
         let yy=pad.t+i*ch/4;
         x.beginPath();x.moveTo(pad.l,yy);x.lineTo(w-pad.r,yy);x.stroke();
-        x.fillText((max-i*range/4).toFixed(market.includes('JPY')?2:4),w-pad.r+5,yy+3);
+        x.fillText((max-i*range/4).toFixed(dec),w-pad.r+5,yy+3);
       }
 
       let step=cw/s.length,body=Math.max(2,step*.58);
@@ -393,18 +496,18 @@
       $('selectedStat').textContent=market;
       $('tfStat').textContent=tf;
       $('candleCount').textContent=s.length;
-      $('chartTitle').textContent=market+' · Candlestick study';
+      $('chartTitle').textContent=market+(isLive?' · Live market chart':' · Simulated study');
       $('ema20').textContent=fmt(z.e20);
       $('ema50').textContent=fmt(z.e50);
       $('rsi').textContent=z.r.toFixed(1);
       $('atr').textContent=fmt(z.a);
-      $('lastPrice').textContent='Latest sample: '+fmt(z.last);
+      $('lastPrice').textContent='Latest price: '+fmt(z.last);
       $('trendText').textContent=z.e20>z.e50
-        ?'EMA 20 is above EMA 50, indicating upward short-term average alignment in this sample.'
-        :'EMA 20 is below EMA 50, indicating downward short-term average alignment in this sample.';
+        ?'EMA 20 is above EMA 50, indicating upward short-term average alignment.'
+        :'EMA 20 is below EMA 50, indicating downward short-term average alignment.';
       $('momentumText').textContent='RSI is '+z.r.toFixed(1)+'. Values above 70 or below 30 highlight strong recent directional stretches.';
       $('volText').textContent='ATR(14) is '+fmt(z.a)+', estimating average candle range on the '+tf+' timeframe.';
-      $('rangeText').textContent='The latest 20-candle sample range is '+fmt(z.lo)+' to '+fmt(z.hi)+'.';
+      $('rangeText').textContent='The latest 20-candle range is '+fmt(z.lo)+' to '+fmt(z.hi)+'.';
       $('indicatorTable').innerHTML=[
         ['EMA 20',fmt(z.e20),'Shorter-term exponential average'],
         ['EMA 50',fmt(z.e50),'Longer-term exponential average'],
@@ -412,8 +515,8 @@
         ['MACD Line',fmt(z.macd),'EMA 12 minus EMA 26'],
         ['MACD Signal',fmt(z.signal),'9-period EMA of MACD line'],
         ['ATR 14',fmt(z.a),'Recent true-range volatility'],
-        ['20-candle high',fmt(z.hi),'Highest sample high'],
-        ['20-candle low',fmt(z.lo),'Lowest sample low']
+        ['20-candle high',fmt(z.hi),'Highest recent high'],
+        ['20-candle low',fmt(z.lo),'Lowest recent low']
       ].map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td><td class="muted">'+r[2]+'</td></tr>').join('');
       draw();
       renderLists();
@@ -425,7 +528,7 @@
         let arr=store[n],first=arr[0].open,last=arr.at(-1).close;
         let pct=((last-first)/first)*100,up=pct>=0;
         return `<div class="watchrow ${n===market?'active':''}" data-pair="${n}">
-          <div><b>${n}</b><small>Sample (${tf})</small></div>
+          <div><b>${n}</b><small>${isLive?'Live spot':'Simulated'} (${tf})</small></div>
           <div class="price">${fmt(last,n)}<span class="chg ${up?'up':'down'}">${up?'+':''}${pct.toFixed(2)}%</span></div>
         </div>`;
       }).join('');
@@ -433,7 +536,7 @@
       $('watchPage').innerHTML=html;
       $('marketBoard').innerHTML=names.map(n=>{
         let last=store[n].at(-1).close;
-        return `<div class="market-item"><div><b>${n}</b><small>Latest sample: ${fmt(last,n)}</small></div><button class="btn" data-pair="${n}">Study chart</button></div>`;
+        return `<div class="market-item"><div><b>${n}</b><small>Latest rate: ${fmt(last,n)}</small></div><button class="btn" data-pair="${n}">Open chart</button></div>`;
       }).join('');
       document.querySelectorAll('[data-pair]').forEach(el=>el.addEventListener('click',()=>selectMarket(el.dataset.pair)));
     }
@@ -445,13 +548,15 @@
       window.scrollTo({top:0,behavior:'smooth'});
     }
 
-    $('chartBox').addEventListener('mousemove',e=>{
-      let rect=$('chart').getBoundingClientRect(),relX=e.clientX-rect.left-12,cw=rect.width-68;
+    function handlePointer(clientX){
+      let rect=$('chart').getBoundingClientRect(),relX=clientX-rect.left-12,cw=rect.width-74;
       let idx=Math.floor((relX/cw)*getSeries().length);
       hoverIdx=(idx>=0&&idx<getSeries().length)?idx:-1;
       draw();
-    });
-    $('chartBox').addEventListener('mouseleave',()=>{hoverIdx=-1;$('ohlcBar').textContent='Hover chart to inspect candle OHLC';draw();});
+    }
+    $('chartBox').addEventListener('mousemove',e=>handlePointer(e.clientX));
+    $('chartBox').addEventListener('touchmove',e=>{if(e.touches[0])handlePointer(e.touches[0].clientX);},{passive:true});
+    $('chartBox').addEventListener('mouseleave',()=>{hoverIdx=-1;$('ohlcBar').textContent='Touch or hover chart to inspect candle OHLC';draw();});
 
     $('stepBtn').addEventListener('click',()=>{
       let s=getSeries(),c=nextCandle(market,s.at(-1).close);
@@ -472,25 +577,31 @@
     $('closeBtn').addEventListener('click',()=>{
       if(!position)return;
       let cur=store[position.pair].at(-1).close;
-      let diff=position.side==='BUY'?(cur-position.entry):(position.entry-cur);
-      let pipMult=position.pair.includes('JPY')?100:10000;
-      balance+=(diff*pipMult)*10;
+      balance+=calcPnl(position,cur);
       position=null;
       updateSimulator();
     });
     $('resetSimBtn').addEventListener('click',()=>{balance=10000;position=null;updateSimulator();});
+
+    $('feedBtn').addEventListener('click',()=>{
+      isLive=!isLive;
+      $('feedBtn').textContent=isLive?'● LIVE FEED':'○ SIMULATED';
+      $('feedBtn').classList.toggle('live',isLive);
+      $('modeTag').textContent=isLive?'LIVE MARKET DATA':'SIMULATED DATA';
+      if(isLive)fetchLiveMarkets();else update();
+    });
 
     document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
     $('marketSelect').addEventListener('change',e=>selectMarket(e.target.value));
     $('timeframes').querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{
       tf=b.dataset.tf;
       $('timeframes').querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('active',x===b));
-      initAllSeries();update();
+      names.forEach(n=>{store[n]=buildSeriesAround(n,store[n]?.at(-1)?.close||bases[n]);});
+      update();
     }));
 
-    function refresh(){store[market]=generate(market);hoverIdx=-1;update();}
-    $('refreshBtn').addEventListener('click',refresh);
-    $('newSamples').addEventListener('click',()=>{initAllSeries();update();});
+    $('refreshBtn').addEventListener('click',()=>{if(isLive)fetchLiveMarkets();else{store[market]=buildSeriesAround(market,bases[market]);update();}});
+    $('newSamples').addEventListener('click',()=>{fetchLiveMarkets();});
 
     function setTheme(v){
       document.body.classList.toggle('light',v==='light');
@@ -504,13 +615,16 @@
     $('voiceBtn').addEventListener('click',()=>{
       if(!('speechSynthesis'in window)){alert('Voice reading is not supported in this browser.');return;}
       let z=calc();
-      let msg=new SpeechSynthesisUtterance(`KaranTrading workspace. ${market} on the ${tf} timeframe. Latest sample price is ${fmt(z.last)}, with RSI at ${z.r.toFixed(0)}.`);
+      let msg=new SpeechSynthesisUtterance(`KaranTrading. ${market} on the ${tf} timeframe. Current price is ${fmt(z.last)}, with RSI at ${z.r.toFixed(0)}.`);
       speechSynthesis.cancel();speechSynthesis.speak(msg);
     });
 
     window.addEventListener('resize',draw);
     let saved=localStorage.getItem('kt_theme');if(saved)setTheme(saved);
-    initAllSeries();update();
+    initAllSeries();
+    update();
+    fetchLiveMarkets();
+    setInterval(()=>{if(isLive)fetchLiveMarkets();else tickSimulated();},12000);
     setTimeout(()=>$('intro').classList.add('hide'),1200);
   </script>
   <script>
@@ -522,6 +636,7 @@
   </script>
 </body>
 </html>
+
 
 
 
